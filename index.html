@@ -15,7 +15,7 @@
 
   <style>
     /* =========================================================================
-       1. DESIGN TOKENS & DEFAULT THEME (KAU Emerald)
+       1. DESIGN TOKENS & LOCKED THEME (KAU Emerald)
        ========================================================================= */
     :root {
       --primary: #064E3B;
@@ -81,7 +81,6 @@
       margin: 0 auto;
       background-color: var(--soft-surface);
       box-shadow: 0 28px 70px -16px rgba(15, 23, 42, 0.25), 0 10px 24px -10px rgba(15, 23, 42, 0.14);
-      transition: background-color 0.25s ease;
     }
 
     /* Crisp Academic Card */
@@ -189,11 +188,7 @@
       letter-spacing: 0.02em;
       opacity: 0.42;
       color: #64748B;
-      transition: transform 0.25s ease;
       display: inline-block;
-    }
-    #answer-key-text.flipped-upside-down {
-      transform: rotate(180deg);
     }
 
     /* Toast Feedback Animation */
@@ -202,8 +197,12 @@
     }
 
     /* =========================================================================
-       2. SEAMLESS SINGLE-PAGE PRINT / PDF EXPORT RULES
+       2. ZERO-MARGIN SEAMLESS SINGLE-PAGE PRINT / PDF EXPORT RULES
        ========================================================================= */
+    @page {
+      margin: 0 !important;
+    }
+
     @media print {
       * {
         -webkit-print-color-adjust: exact !important;
@@ -217,6 +216,7 @@
         background: var(--soft-surface) !important;
         background-image: none !important;
         width: 297mm !important;
+        min-height: 0 !important;
       }
 
       .no-print,
@@ -240,6 +240,7 @@
         width: 297mm !important;
         max-width: 297mm !important;
         margin: 0 !important;
+        padding: 0 !important;
         border-radius: 0 !important;
         border: none !important;
         box-shadow: none !important;
@@ -282,104 +283,16 @@
 </head>
 <body class="min-h-screen">
 
-  <!-- =========================================================================
-       FLOATING NON-PRINTABLE TOP TOOLBAR
-       ========================================================================= -->
-  <nav class="no-print sticky top-0 z-50 bg-slate-900/95 backdrop-blur-md text-white border-b border-slate-700/80 shadow-xl">
-    <div class="max-w-[1160px] mx-auto px-4 py-2.5 space-y-2">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-
-        <!-- 1. Five Live Theme Switchers -->
-        <div class="flex flex-wrap items-center gap-1.5">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">Theme:</span>
-
-          <button type="button" onclick="setTheme('emerald')" data-theme="emerald"
-            class="theme-btn flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-emerald-400/80 ring-2 ring-emerald-400/70 transition-all">
-            <span class="w-3 h-3 rounded-full bg-[#064E3B] border border-emerald-300"></span>
-            KAU Emerald
-          </button>
-
-          <button type="button" onclick="setTheme('navy')" data-theme="navy"
-            class="theme-btn flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-all">
-            <span class="w-3 h-3 rounded-full bg-[#0F2942] border border-cyan-400"></span>
-            Navy &amp; Cyan
-          </button>
-
-          <button type="button" onclick="setTheme('royal')" data-theme="royal"
-            class="theme-btn flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-all">
-            <span class="w-3 h-3 rounded-full bg-[#1E1B4B] border border-blue-400"></span>
-            Royal &amp; Indigo
-          </button>
-
-          <button type="button" onclick="setTheme('teal')" data-theme="teal"
-            class="theme-btn flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-all">
-            <span class="w-3 h-3 rounded-full bg-[#134E4A] border border-sky-400"></span>
-            Medical Teal
-          </button>
-
-          <button type="button" onclick="setTheme('slate')" data-theme="slate"
-            class="theme-btn flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-all">
-            <span class="w-3 h-3 rounded-full bg-[#1E293B] border border-rose-400"></span>
-            Slate &amp; Crimson
-          </button>
-        </div>
-
-        <!-- 2–6. Toggles, Reset & Export -->
-        <div class="flex flex-wrap items-center gap-1.5">
-          <button id="btn-toggle-logo2" type="button" onclick="toggleSecondLogo()"
-            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-600 transition-all">
-            <span id="dot-logo2" class="w-2 h-2 rounded-full bg-slate-400"></span>
-            2nd Logo Slot
-          </button>
-
-          <button id="btn-toggle-fig5" type="button" onclick="toggleFig5Slot()"
-            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-600 transition-all">
-            <span id="dot-fig5" class="w-2 h-2 rounded-full bg-slate-400"></span>
-            Fig. 5 Slot
-          </button>
-
-          <button id="btn-toggle-flip-key" type="button" onclick="toggleFlipAnswerKey()"
-            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-600 transition-all">
-            <span id="dot-flip-key" class="w-2 h-2 rounded-full bg-slate-400"></span>
-            Flip Answer Key
-          </button>
-
-          <button type="button" onclick="resetStoredImages()"
-            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-rose-900/60 hover:border-rose-500/70 border border-slate-600 text-slate-200 transition-all">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-            </svg>
-            Reset Images
-          </button>
-
-          <div class="relative group">
-            <button type="button" onclick="exportSinglePagePDF()"
-              class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md transition-all">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-              </svg>
-              Save / Print as PDF
-            </button>
-            <div class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute right-0 mt-2 w-72 p-3 rounded-xl bg-slate-800 border border-slate-600 text-[11px] leading-relaxed text-slate-200 shadow-2xl z-50">
-              <strong class="text-emerald-300">Single-Page Poster PDF:</strong> Choose <strong>Save as PDF</strong> and enable <strong>Background graphics</strong>. Exact 297mm poster height is injected automatically with zero page breaks.
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Subtle Helper Bar -->
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-800 text-[11px] text-slate-300">
-        <div class="flex items-center gap-2">
-          <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span>
-            <strong>Smart Slots:</strong> Auto-loads <code class="px-1 py-0.5 rounded bg-slate-800 text-emerald-300">logo.png</code>, <code class="px-1 py-0.5 rounded bg-slate-800 text-emerald-300">part1.png</code>&ndash;<code class="px-1 py-0.5 rounded bg-slate-800 text-emerald-300">part4.png</code>, <code class="px-1 py-0.5 rounded bg-slate-800 text-emerald-300">qr.png</code> locally, or click / drag-and-drop any image.
-          </span>
-        </div>
-        <span class="text-slate-400 hidden lg:inline">Click metadata pill, QR caption, or Footer to edit text directly</span>
-      </div>
-    </div>
-  </nav>
+  <!-- FLOATING PRINT BUTTON ONLY (HIDDEN IN PDF) -->
+  <div class="no-print fixed top-4 right-4 z-50">
+    <button type="button" onclick="exportSinglePagePDF()"
+      class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-xl border border-emerald-400/40 transition-all hover:-translate-y-0.5 cursor-pointer">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+      </svg>
+      Save / Print as PDF
+    </button>
+  </div>
 
   <!-- Non-Blocking Toast Notification -->
   <div id="status-toast" class="no-print fixed bottom-5 right-5 z-50 opacity-0 translate-y-2 pointer-events-none bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-2xl border border-slate-700"></div>
@@ -456,7 +369,7 @@
             </div>
           </div>
 
-          <!-- Right Optional 2nd Faculty Logo Slot (Default OFF) -->
+          <!-- Right Optional 2nd Faculty Logo Slot (Hidden) -->
           <div id="slot-logo2"
                class="hidden upload-slot-empty relative shrink-0 w-[106px] h-[106px] bg-white rounded-2xl shadow-lg border-2 border-dashed border-emerald-200 flex flex-col items-center justify-center p-2 cursor-pointer transition-all hover:border-white overflow-hidden"
                onclick="triggerFileInput('input-logo2')"
@@ -1299,7 +1212,7 @@
 
           </div>
 
-          <!-- Optional Fig. 5 Upload Slot (Default OFF via Toolbar) -->
+          <!-- Optional Fig. 5 Upload Slot (Hidden) -->
           <div id="fig5-container" class="hidden mt-4 academic-card rounded-2xl p-4">
             <div class="flex items-center justify-between mb-2.5">
               <span class="text-[11px] font-extrabold uppercase tracking-wider text-theme-accent">
@@ -1358,15 +1271,11 @@
 
               <!-- Q1 -->
               <article class="academic-card rounded-xl p-3 flex items-center gap-3.5">
-                <!-- Hint SVG 1: Virion circle with highlighted club-shaped surface spikes reaching toward a cell edge -->
                 <div class="w-[56px] h-[56px] rounded-xl bg-theme-soft border border-theme-card flex items-center justify-center shrink-0" aria-hidden="true">
                   <svg width="48" height="48" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Host cell curved edge on right -->
                     <path d="M47 8C42 18 42 38 47 48" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" opacity="0.65" />
                     <path d="M51 8C46 18 46 38 51 48" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round" opacity="0.3" />
-                    <!-- Virion core -->
                     <circle cx="23" cy="28" r="10.5" fill="var(--primary)" fill-opacity="0.14" stroke="var(--primary)" stroke-width="2" />
-                    <!-- Club-shaped surface spikes (highlighted) -->
                     <line x1="23" y1="17.5" x2="23" y2="11" stroke="var(--alert)" stroke-width="2.2" stroke-linecap="round" />
                     <circle cx="23" cy="9.5" r="2.7" fill="var(--alert)" />
                     <line x1="23" y1="38.5" x2="23" y2="45" stroke="var(--alert)" stroke-width="2.2" stroke-linecap="round" />
@@ -1377,7 +1286,6 @@
                     <circle cx="9.8" cy="14.8" r="2.4" fill="var(--alert)" />
                     <line x1="15.5" y1="35.5" x2="11" y2="40" stroke="var(--alert)" stroke-width="2" stroke-linecap="round" />
                     <circle cx="9.8" cy="41.2" r="2.4" fill="var(--alert)" />
-                    <!-- Reaching spike toward cell edge -->
                     <line x1="33.5" y1="28" x2="40" y2="28" stroke="var(--alert)" stroke-width="2.5" stroke-linecap="round" />
                     <circle cx="41.2" cy="28" r="3" fill="var(--alert)" />
                     <line x1="30.5" y1="20.5" x2="35" y2="16.5" stroke="var(--alert)" stroke-width="2" stroke-linecap="round" />
@@ -1401,13 +1309,10 @@
 
               <!-- Q2 -->
               <article class="academic-card rounded-xl p-3 flex items-center gap-3.5">
-                <!-- Hint SVG 2: Enveloped circle containing a single wavy strand with small perpendicular base ticks -->
                 <div class="w-[56px] h-[56px] rounded-xl bg-theme-soft border border-theme-card flex items-center justify-center shrink-0" aria-hidden="true">
                   <svg width="48" height="48" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <circle cx="28" cy="28" r="21" fill="var(--primary)" fill-opacity="0.07" stroke="var(--primary)" stroke-width="2" stroke-dasharray="4 2.5" />
-                    <!-- Single wavy strand -->
                     <path d="M12 29C16 20 21 20 25 28C29 36 34 36 38 28C40 24 42 22 44 23" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" />
-                    <!-- Perpendicular single-strand nucleotide ticks -->
                     <line x1="15.5" y1="24" x2="15.5" y2="29" stroke="var(--alert)" stroke-width="1.8" stroke-linecap="round" />
                     <line x1="20" y1="22.5" x2="20" y2="27.5" stroke="var(--primary)" stroke-width="1.8" stroke-linecap="round" />
                     <line x1="24.5" y1="27" x2="24.5" y2="32.5" stroke="var(--alert)" stroke-width="1.8" stroke-linecap="round" />
@@ -1429,16 +1334,12 @@
 
               <!-- Q3 -->
               <article class="academic-card rounded-xl p-3 flex items-center gap-3.5">
-                <!-- Hint SVG 3: Phospholipid bilayer membrane with Y/cup-shaped transmembrane receptor locking onto viral spike tip -->
                 <div class="w-[56px] h-[56px] rounded-xl bg-theme-soft border border-theme-card flex items-center justify-center shrink-0" aria-hidden="true">
                   <svg width="48" height="48" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Viral spike tip descending from top -->
                     <line x1="28" y1="5" x2="28" y2="14" stroke="var(--alert)" stroke-width="2.6" stroke-linecap="round" />
                     <circle cx="28" cy="17" r="4.2" fill="var(--alert)" />
-                    <!-- Y / cup-shaped transmembrane surface receptor -->
                     <path d="M21 19C21 24 24.2 26.5 28 26.5C31.8 26.5 35 24 35 19" stroke="var(--primary)" stroke-width="2.8" stroke-linecap="round" />
                     <line x1="28" y1="26.5" x2="28" y2="48" stroke="var(--primary)" stroke-width="3.2" stroke-linecap="round" />
-                    <!-- Phospholipid bilayer heads (left & right of receptor) -->
                     <circle cx="8" cy="34" r="2.6" fill="var(--accent)" />
                     <circle cx="15" cy="34" r="2.6" fill="var(--accent)" />
                     <circle cx="22" cy="34" r="2.6" fill="var(--accent)" />
@@ -1451,7 +1352,6 @@
                     <circle cx="34" cy="45" r="2.6" fill="var(--accent)" />
                     <circle cx="41" cy="45" r="2.6" fill="var(--accent)" />
                     <circle cx="48" cy="45" r="2.6" fill="var(--accent)" />
-                    <!-- Lipid tails -->
                     <path d="M8 36.8V42.2M15 36.8V42.2M22 36.8V42.2M34 36.8V42.2M41 36.8V42.2M48 36.8V42.2" stroke="var(--accent)" stroke-width="1.3" opacity="0.65" />
                   </svg>
                 </div>
@@ -1470,20 +1370,15 @@
 
               <!-- Q4 -->
               <article class="academic-card rounded-xl p-3 flex items-center gap-3.5">
-                <!-- Hint SVG 4: Plasma membrane invaginating to form an endosome engulfing a small virus sphere -->
                 <div class="w-[56px] h-[56px] rounded-xl bg-theme-soft border border-theme-card flex items-center justify-center shrink-0" aria-hidden="true">
                   <svg width="48" height="48" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Invaginating plasma membrane pocket -->
                     <path d="M4 16H17C20 16 20 21 17.5 24.5C14 29.5 16.5 42 28 42C39.5 42 42 29.5 38.5 24.5C36 21 36 16 39 16H52" stroke="var(--primary)" stroke-width="2.6" stroke-linecap="round" fill="var(--accent)" fill-opacity="0.1" />
-                    <!-- Downward entry arrow -->
                     <path d="M28 7V15M24.5 12L28 15.5L31.5 12" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                    <!-- Engulfed virus sphere inside vesicle pocket -->
                     <circle cx="28" cy="30" r="6" fill="var(--alert)" fill-opacity="0.22" stroke="var(--alert)" stroke-width="2" />
                     <circle cx="28" cy="22.5" r="1.4" fill="var(--alert)" />
                     <circle cx="28" cy="37.5" r="1.4" fill="var(--alert)" />
                     <circle cx="20.5" cy="30" r="1.4" fill="var(--alert)" />
                     <circle cx="35.5" cy="30" r="1.4" fill="var(--alert)" />
-                    <!-- Pinching arrows -->
                     <path d="M13 21H17M43 21H39" stroke="var(--secondary)" stroke-width="1.6" stroke-linecap="round" />
                   </svg>
                 </div>
@@ -1500,19 +1395,14 @@
 
               <!-- Q5 -->
               <article class="academic-card rounded-xl p-3 flex items-center gap-3.5">
-                <!-- Hint SVG 5: Enzyme ring moving along a template strand with branching arrows duplicating into multiple copied strands -->
                 <div class="w-[56px] h-[56px] rounded-xl bg-theme-soft border border-theme-card flex items-center justify-center shrink-0" aria-hidden="true">
                   <svg width="48" height="48" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Template wavy strand on left -->
                     <path d="M5 28C9 23 13 33 17 28" stroke="var(--primary)" stroke-width="2.4" stroke-linecap="round" />
-                    <!-- Enzyme ring -->
                     <circle cx="24" cy="28" r="7.5" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)" stroke-width="2.6" />
                     <circle cx="24" cy="28" r="2.3" fill="var(--primary)" />
-                    <!-- Branching duplication arrows & copied strands on right -->
                     <path d="M31.5 25L38 15C42 12 46 17 50 14" stroke="var(--alert)" stroke-width="2.1" stroke-linecap="round" />
                     <path d="M31.5 28H39C43 25 46 31 50 28" stroke="var(--secondary)" stroke-width="2.1" stroke-linecap="round" />
                     <path d="M31.5 31L38 41C42 44 46 39 50 42" stroke="var(--alert)" stroke-width="2.1" stroke-linecap="round" />
-                    <!-- Small arrowheads -->
                     <path d="M47.5 11.5L51 14L48 17" stroke="var(--alert)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
                     <path d="M47.5 25.5L51 28L47.5 30.5" stroke="var(--secondary)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
                     <path d="M47.5 39.5L51 42L48 44.5" stroke="var(--alert)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
@@ -1550,7 +1440,6 @@
 
               <!-- Square QR / Barcode Upload Frame with Decorative Corner Brackets -->
               <div class="relative my-4 p-3">
-                <!-- Decorative 4 Corner Brackets -->
                 <span class="pointer-events-none absolute top-0 left-0 w-5 h-5 border-t-[3px] border-l-[3px] border-theme-accent rounded-tl-lg"></span>
                 <span class="pointer-events-none absolute top-0 right-0 w-5 h-5 border-t-[3px] border-r-[3px] border-theme-accent rounded-tr-lg"></span>
                 <span class="pointer-events-none absolute bottom-0 left-0 w-5 h-5 border-b-[3px] border-l-[3px] border-theme-accent rounded-bl-lg"></span>
@@ -1676,85 +1565,24 @@
   </div>
 
   <!-- =========================================================================
-       INTERACTIVE SCRIPT: THEMES, SMART IMAGE SLOTS, PERSISTENCE & PDF ENGINE
+       INTERACTIVE SCRIPT: SMART IMAGE SLOTS, PERSISTENCE & ZERO-MARGIN PDF
        ========================================================================= -->
   <script>
-    // -------------------------------------------------------------------------
-    // 1. Live Theme Definitions (Default: KAU Emerald)
-    // -------------------------------------------------------------------------
-    const THEMES = {
-      emerald: {
-        primary: '#064E3B',
-        secondary: '#047857',
-        accent: '#0D9488',
-        softSurface: '#F3FAF7',
-        alert: '#E11D48',
-        cardBorder: 'rgba(6, 78, 59, 0.12)',
-        accentTint: 'rgba(13, 148, 136, 0.10)',
-        alertTint: 'rgba(225, 29, 72, 0.06)',
-        ringClass: 'ring-emerald-400/70'
-      },
-      navy: {
-        primary: '#0F2942',
-        secondary: '#1E3A5F',
-        accent: '#0891B2',
-        softSurface: '#F0F9FF',
-        alert: '#E11D48',
-        cardBorder: 'rgba(15, 41, 66, 0.12)',
-        accentTint: 'rgba(8, 145, 178, 0.10)',
-        alertTint: 'rgba(225, 29, 72, 0.06)',
-        ringClass: 'ring-cyan-400/70'
-      },
-      royal: {
-        primary: '#1E1B4B',
-        secondary: '#312E81',
-        accent: '#2563EB',
-        softSurface: '#F5F7FF',
-        alert: '#DB2777',
-        cardBorder: 'rgba(30, 27, 75, 0.12)',
-        accentTint: 'rgba(37, 99, 235, 0.10)',
-        alertTint: 'rgba(219, 39, 119, 0.06)',
-        ringClass: 'ring-indigo-400/70'
-      },
-      teal: {
-        primary: '#134E4A',
-        secondary: '#115E59',
-        accent: '#0284C7',
-        softSurface: '#F0FDFA',
-        alert: '#DC2626',
-        cardBorder: 'rgba(19, 78, 74, 0.12)',
-        accentTint: 'rgba(2, 132, 199, 0.10)',
-        alertTint: 'rgba(220, 38, 38, 0.06)',
-        ringClass: 'ring-sky-400/70'
-      },
-      slate: {
-        primary: '#1E293B',
-        secondary: '#334155',
-        accent: '#0EA5E9',
-        softSurface: '#F8FAFC',
-        alert: '#BE123C',
-        cardBorder: 'rgba(30, 41, 59, 0.13)',
-        accentTint: 'rgba(14, 165, 233, 0.10)',
-        alertTint: 'rgba(190, 18, 60, 0.06)',
-        ringClass: 'ring-rose-400/70'
-      }
-    };
-
     const STORAGE_PREFIX = 'kau_phy101_covid_poster_v5_';
 
-    // All 8 Smart Image Upload Slots with Ordered Local File Fallbacks
+    // Smart Image Upload Slots with Ordered Local & images/ Folder Fallbacks
     const IMAGE_SLOTS = {
-      logo1: { slotId: 'slot-logo1', imgId: 'img-logo1', phId: 'ph-logo1', fallbacks: ['logo.png'], label: 'KAU & Faculty Logo', emptyBorder: 'border-emerald-200' },
-      logo2: { slotId: 'slot-logo2', imgId: 'img-logo2', phId: 'ph-logo2', fallbacks: ['faculty-logo.png'], label: '2nd Faculty Logo', emptyBorder: 'border-emerald-200' },
-      fig1:  { slotId: 'slot-fig1',  imgId: 'img-fig1',  phId: 'ph-fig1',  fallbacks: ['part1.png'], label: 'Fig. 1', emptyBorder: 'border-slate-300' },
-      fig2:  { slotId: 'slot-fig2',  imgId: 'img-fig2',  phId: 'ph-fig2',  fallbacks: ['part 2.png', 'part2.png'], label: 'Fig. 2', emptyBorder: 'border-slate-300' },
-      fig3:  { slotId: 'slot-fig3',  imgId: 'img-fig3',  phId: 'ph-fig3',  fallbacks: ['part3.png'], label: 'Fig. 3', emptyBorder: 'border-slate-300' },
-      fig4:  { slotId: 'slot-fig4',  imgId: 'img-fig4',  phId: 'ph-fig4',  fallbacks: ['part4.png'], label: 'Fig. 4', emptyBorder: 'border-slate-300' },
-      fig5:  { slotId: 'slot-fig5',  imgId: 'img-fig5',  phId: 'ph-fig5',  fallbacks: ['part5.png'], label: 'Fig. 5', emptyBorder: 'border-slate-300' },
-      qr:    { slotId: 'slot-qr',    imgId: 'img-qr',    phId: 'ph-qr',    fallbacks: ['qr.png'], label: 'Quiz QR Code', emptyBorder: 'border-slate-300' }
+      logo1: { slotId: 'slot-logo1', imgId: 'img-logo1', phId: 'ph-logo1', fallbacks: ['logo.png', 'images/logo.png'], label: 'KAU & Faculty Logo', emptyBorder: 'border-emerald-200' },
+      logo2: { slotId: 'slot-logo2', imgId: 'img-logo2', phId: 'ph-logo2', fallbacks: ['faculty-logo.png', 'images/faculty-logo.png'], label: '2nd Faculty Logo', emptyBorder: 'border-emerald-200' },
+      fig1:  { slotId: 'slot-fig1',  imgId: 'img-fig1',  phId: 'ph-fig1',  fallbacks: ['part1.png', 'images/part1.png'], label: 'Fig. 1', emptyBorder: 'border-slate-300' },
+      fig2:  { slotId: 'slot-fig2',  imgId: 'img-fig2',  phId: 'ph-fig2',  fallbacks: ['part 2.png', 'part2.png', 'images/part2.png', 'images/part 2.png'], label: 'Fig. 2', emptyBorder: 'border-slate-300' },
+      fig3:  { slotId: 'slot-fig3',  imgId: 'img-fig3',  phId: 'ph-fig3',  fallbacks: ['part3.png', 'images/part3.png'], label: 'Fig. 3', emptyBorder: 'border-slate-300' },
+      fig4:  { slotId: 'slot-fig4',  imgId: 'img-fig4',  phId: 'ph-fig4',  fallbacks: ['part4.png', 'images/part4.png'], label: 'Fig. 4', emptyBorder: 'border-slate-300' },
+      fig5:  { slotId: 'slot-fig5',  imgId: 'img-fig5',  phId: 'ph-fig5',  fallbacks: ['part5.png', 'images/part5.png'], label: 'Fig. 5', emptyBorder: 'border-slate-300' },
+      qr:    { slotId: 'slot-qr',    imgId: 'img-qr',    phId: 'ph-qr',    fallbacks: ['qr.png', 'images/qr.png'], label: 'Quiz QR Code', emptyBorder: 'border-slate-300' }
     };
 
-    // Toast Notification (Replaces alert/confirm completely)
+    // Toast Notification
     let toastTimer = null;
     function showToast(message) {
       const el = document.getElementById('status-toast');
@@ -1769,98 +1597,8 @@
       }, 2800);
     }
 
-    // Apply Selected Theme CSS Variables
-    function setTheme(themeKey, persist = true) {
-      const t = THEMES[themeKey];
-      if (!t) return;
-      const root = document.documentElement;
-      root.style.setProperty('--primary', t.primary);
-      root.style.setProperty('--secondary', t.secondary);
-      root.style.setProperty('--accent', t.accent);
-      root.style.setProperty('--soft-surface', t.softSurface);
-      root.style.setProperty('--alert', t.alert);
-      root.style.setProperty('--card-border', t.cardBorder);
-      root.style.setProperty('--accent-tint', t.accentTint);
-      root.style.setProperty('--alert-tint', t.alertTint);
-
-      document.querySelectorAll('.theme-btn').forEach(btn => {
-        const isActive = btn.dataset.theme === themeKey;
-        btn.classList.remove(
-          'ring-2', 'ring-emerald-400/70', 'ring-cyan-400/70',
-          'ring-indigo-400/70', 'ring-sky-400/70', 'ring-rose-400/70',
-          'border-emerald-400/80', 'border-slate-400', 'font-semibold'
-        );
-        if (isActive) {
-          btn.classList.add('ring-2', t.ringClass, 'border-slate-400', 'font-semibold');
-          btn.classList.remove('border-slate-700', 'font-medium');
-        } else {
-          btn.classList.add('border-slate-700', 'font-medium');
-        }
-      });
-
-      if (persist) {
-        try { localStorage.setItem(STORAGE_PREFIX + 'theme', themeKey); } catch (e) {}
-      }
-    }
-
     // -------------------------------------------------------------------------
-    // 2. Toolbar Layout Toggles (All Default OFF)
-    // -------------------------------------------------------------------------
-    let secondLogoVisible = false;
-    function toggleSecondLogo() {
-      secondLogoVisible = !secondLogoVisible;
-      const slot = document.getElementById('slot-logo2');
-      const dot = document.getElementById('dot-logo2');
-      const btn = document.getElementById('btn-toggle-logo2');
-      if (secondLogoVisible) {
-        slot.classList.remove('hidden');
-        dot.classList.replace('bg-slate-400', 'bg-emerald-400');
-        btn.classList.add('border-emerald-500/70');
-      } else {
-        slot.classList.add('hidden');
-        dot.classList.replace('bg-emerald-400', 'bg-slate-400');
-        btn.classList.remove('border-emerald-500/70');
-      }
-    }
-
-    let fig5Visible = false;
-    function toggleFig5Slot() {
-      fig5Visible = !fig5Visible;
-      const container = document.getElementById('fig5-container');
-      const dot = document.getElementById('dot-fig5');
-      const btn = document.getElementById('btn-toggle-fig5');
-      if (fig5Visible) {
-        container.classList.remove('hidden');
-        dot.classList.replace('bg-slate-400', 'bg-emerald-400');
-        btn.classList.add('border-emerald-500/70');
-      } else {
-        container.classList.add('hidden');
-        dot.classList.replace('bg-emerald-400', 'bg-slate-400');
-        btn.classList.remove('border-emerald-500/70');
-      }
-    }
-
-    let answerKeyFlipped = false;
-    function toggleFlipAnswerKey() {
-      answerKeyFlipped = !answerKeyFlipped;
-      const keyEl = document.getElementById('answer-key-text');
-      const dot = document.getElementById('dot-flip-key');
-      const btn = document.getElementById('btn-toggle-flip-key');
-      if (answerKeyFlipped) {
-        keyEl.classList.add('flipped-upside-down');
-        dot.classList.replace('bg-slate-400', 'bg-emerald-400');
-        btn.classList.add('border-emerald-500/70');
-        showToast('Answer key flipped 180° upside-down.');
-      } else {
-        keyEl.classList.remove('flipped-upside-down');
-        dot.classList.replace('bg-emerald-400', 'bg-slate-400');
-        btn.classList.remove('border-emerald-500/70');
-        showToast('Answer key restored right-side up.');
-      }
-    }
-
-    // -------------------------------------------------------------------------
-    // 3. Smart Image Upload, Drag-and-Drop, Local Auto-Load & Reset
+    // Smart Image Upload, Drag-and-Drop & Local Auto-Load
     // -------------------------------------------------------------------------
     function triggerFileInput(inputId) {
       const input = document.getElementById(inputId);
@@ -1913,21 +1651,6 @@
       slot.classList.add('upload-slot-loaded', 'border-solid', 'border-slate-200/80', 'bg-white');
     }
 
-    function setSlotEmpty(slotKey) {
-      const cfg = IMAGE_SLOTS[slotKey];
-      if (!cfg) return;
-      const slot = document.getElementById(cfg.slotId);
-      const img = document.getElementById(cfg.imgId);
-      const ph = document.getElementById(cfg.phId);
-      if (!slot || !img || !ph) return;
-
-      img.removeAttribute('src');
-      img.classList.add('hidden');
-      ph.classList.remove('hidden');
-      slot.classList.remove('upload-slot-loaded', 'border-solid', 'border-slate-200/80');
-      slot.classList.add('upload-slot-empty', 'border-dashed', cfg.emptyBorder, 'bg-white');
-    }
-
     function loadUserImageFile(file, slotKey) {
       const cfg = IMAGE_SLOTS[slotKey];
       const reader = new FileReader();
@@ -1952,7 +1675,7 @@
       reader.readAsDataURL(file);
     }
 
-    // Sequentially probe local relative paths (e.g., part 2.png -> part2.png)
+    // Sequentially probe local relative paths
     function probeLocalFallbacks(slotKey, index = 0) {
       const cfg = IMAGE_SLOTS[slotKey];
       if (!cfg || !cfg.fallbacks || index >= cfg.fallbacks.length) return;
@@ -1983,20 +1706,8 @@
       });
     }
 
-    function resetStoredImages() {
-      Object.keys(IMAGE_SLOTS).forEach(slotKey => {
-        try {
-          localStorage.removeItem(STORAGE_PREFIX + 'img_' + slotKey);
-          sessionStorage.removeItem(STORAGE_PREFIX + 'img_' + slotKey);
-        } catch (e) {}
-        setSlotEmpty(slotKey);
-        probeLocalFallbacks(slotKey, 0);
-      });
-      showToast('Saved uploaded images cleared.');
-    }
-
     // -------------------------------------------------------------------------
-    // 4. Persist Editable Metadata Fields to localStorage
+    // Persist Editable Metadata Fields to localStorage
     // -------------------------------------------------------------------------
     function initializeEditableFields() {
       document.querySelectorAll('[contenteditable="true"][data-edit-key]').forEach(el => {
@@ -2015,43 +1726,40 @@
     }
 
     // -------------------------------------------------------------------------
-    // 5. Seamless Single-Page Print-to-PDF Engine (297mm x exact height mm)
+    // Zero-Margin Seamless Single-Page Print-to-PDF Engine
     // -------------------------------------------------------------------------
+    function setZeroMarginPrintPage() {
+      const poster = document.getElementById('poster');
+      if (!poster) return;
+      const widthPx = poster.offsetWidth || 1122;
+      const heightPx = poster.scrollHeight || poster.getBoundingClientRect().height;
+      const heightMm = Math.ceil((heightPx / widthPx) * 297) + 1;
+
+      let styleTag = document.getElementById('dynamic-print-page');
+      if (!styleTag) {
+        styleTag = document.createElement('style');
+        styleTag.id = 'dynamic-print-page';
+        document.head.appendChild(styleTag);
+      }
+      styleTag.textContent = `@page { size: 297mm ${heightMm}mm; margin: 0 !important; }`;
+    }
+
     function exportSinglePagePDF() {
       try {
-        const poster = document.getElementById('poster');
-        if (!poster) {
-          window.print();
-          return;
-        }
-        const widthPx = poster.offsetWidth || 1122;
-        const heightPx = poster.scrollHeight || poster.getBoundingClientRect().height;
-        const heightMm = Math.ceil((heightPx / widthPx) * 297) + 2;
-
-        let styleTag = document.getElementById('dynamic-print-page');
-        if (!styleTag) {
-          styleTag = document.createElement('style');
-          styleTag.id = 'dynamic-print-page';
-          document.head.appendChild(styleTag);
-        }
-        styleTag.textContent = `@page { size: 297mm ${heightMm}mm; margin: 0; }`;
-        window.print();
+        setZeroMarginPrintPage();
+        setTimeout(() => window.print(), 60);
       } catch (err) {
         console.error('Dynamic print sizing error:', err);
         window.print();
       }
     }
 
+    window.addEventListener('beforeprint', setZeroMarginPrintPage);
+
     // -------------------------------------------------------------------------
-    // 6. Startup Initialization
+    // Startup Initialization
     // -------------------------------------------------------------------------
     window.addEventListener('DOMContentLoaded', () => {
-      let activeTheme = 'emerald';
-      try {
-        const storedTheme = localStorage.getItem(STORAGE_PREFIX + 'theme');
-        if (storedTheme && THEMES[storedTheme]) activeTheme = storedTheme;
-      } catch (e) {}
-      setTheme(activeTheme, false);
       initializeImageSlots();
       initializeEditableFields();
     });
