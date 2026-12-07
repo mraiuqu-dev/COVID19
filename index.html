@@ -1730,7 +1730,7 @@
       if (!poster) return;
       const widthPx = poster.offsetWidth || 1122;
       const heightPx = poster.scrollHeight || poster.getBoundingClientRect().height;
-      const heightMm = Math.ceil((heightPx / widthPx) * 297) + 2;
+      const heightMm = Math.ceil((heightPx / widthPx) * 297 * 1.03) + 12;
 
       let styleTag = document.getElementById('dynamic-print-page');
       if (!styleTag) {
