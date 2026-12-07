@@ -8,14 +8,14 @@
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Plus Jakarta Sans (Headings/UI) & Inter (Body) -->
+  <!-- Carlito (Exact Metric-Compatible Web Fallback for Calibri on macOS/iOS/Web) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
 
   <style>
     /* =========================================================================
-       1. DESIGN TOKENS & LOCKED THEME (KAU Emerald)
+       1. DESIGN TOKENS & LOCKED THEME (KAU Emerald) + UNIFIED CALIBRI FONT
        ========================================================================= */
     :root {
       --primary: #064E3B;
@@ -29,24 +29,22 @@
       --text-main: #0F172A;
       --text-body: #1E293B;
       --text-muted: #64748B;
+      --font-unified: 'Calibri', 'Carlito', 'Segoe UI', Arial, sans-serif;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
+      font-family: var(--font-unified) !important;
     }
 
-    body {
-      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    html, body {
+      font-family: var(--font-unified) !important;
       color: var(--text-main);
       background-color: #DDE4E2;
       background-image: radial-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 1px);
       background-size: 20px 20px;
       -webkit-font-smoothing: antialiased;
       margin: 0;
-    }
-
-    h1, h2, h3, h4, .font-display {
-      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
     }
 
     /* Dynamic Theme Helpers */
@@ -72,6 +70,58 @@
     /* Rich Themed Header Banner */
     .poster-header {
       background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 60%, var(--accent) 145%);
+    }
+
+    /* Prominent, High-Contrast Section Title Banner */
+    .section-banner {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.6rem 1.05rem;
+      margin-bottom: 1rem;
+      border-radius: 0.85rem;
+      background: linear-gradient(90deg, rgba(6, 78, 59, 0.11) 0%, rgba(13, 148, 136, 0.05) 65%, rgba(255, 255, 255, 0.7) 100%);
+      border: 1px solid rgba(6, 78, 59, 0.16);
+      border-left: 6px solid var(--primary);
+    }
+    .section-banner.alert-banner {
+      background: linear-gradient(90deg, rgba(225, 29, 72, 0.10) 0%, rgba(225, 29, 72, 0.03) 65%, rgba(255, 255, 255, 0.7) 100%);
+      border-color: rgba(225, 29, 72, 0.18);
+      border-left-color: var(--alert);
+    }
+    .section-banner.accent-banner {
+      border-left-color: var(--accent);
+    }
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 0.6rem;
+      font-size: 16px;
+      font-weight: 700;
+      color: #FFFFFF;
+      background-color: var(--primary);
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(6, 78, 59, 0.25);
+    }
+    .section-banner.alert-banner .section-num {
+      background-color: var(--alert);
+      box-shadow: 0 2px 6px rgba(225, 29, 72, 0.25);
+    }
+    .section-banner.accent-banner .section-num {
+      background-color: var(--accent);
+    }
+    .section-title {
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.18;
+      margin: 0;
+    }
+    .section-banner.alert-banner .section-title {
+      color: #9F1239;
     }
 
     /* Single Continuous Poster Canvas: 297mm (~1122px) centered on workbench */
@@ -184,7 +234,7 @@
 
     /* Discreet Bottom-Border Answer Key Styling */
     #answer-key-text {
-      font-size: 7.5px;
+      font-size: 8px;
       letter-spacing: 0.02em;
       opacity: 0.42;
       color: #64748B;
@@ -286,7 +336,7 @@
   <!-- FLOATING PRINT BUTTON ONLY (HIDDEN IN PDF) -->
   <div class="no-print fixed top-4 right-4 z-50">
     <button type="button" onclick="exportSinglePagePDF()"
-      class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-xl border border-emerald-400/40 transition-all hover:-translate-y-0.5 cursor-pointer">
+      class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-[14px] font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-xl border border-emerald-400/40 transition-all hover:-translate-y-0.5 cursor-pointer">
       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
       </svg>
@@ -295,7 +345,7 @@
   </div>
 
   <!-- Non-Blocking Toast Notification -->
-  <div id="status-toast" class="no-print fixed bottom-5 right-5 z-50 opacity-0 translate-y-2 pointer-events-none bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-2xl border border-slate-700"></div>
+  <div id="status-toast" class="no-print fixed bottom-5 right-5 z-50 opacity-0 translate-y-2 pointer-events-none bg-slate-900 text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow-2xl border border-slate-700"></div>
 
   <!-- =========================================================================
        CENTERED WORKBENCH CANVAS WRAPPER
@@ -308,7 +358,7 @@
       <!-- =====================================================================
            HEADER BANNER
            ===================================================================== -->
-      <header class="poster-header relative text-white px-7 py-6 overflow-hidden">
+      <header class="poster-header relative text-white px-7 py-7 overflow-hidden">
         <!-- Subtle Geometric Molecular Pattern -->
         <svg class="absolute inset-0 w-full h-full opacity-[0.07] pointer-events-none" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -330,7 +380,7 @@
 
           <!-- Left White Logo Badge: KAU & Faculty of Medicine Logo -->
           <div id="slot-logo1"
-               class="upload-slot-empty relative shrink-0 w-[108px] h-[108px] bg-white rounded-2xl shadow-lg border-2 border-dashed border-emerald-200 flex flex-col items-center justify-center p-2 cursor-pointer transition-all hover:border-white overflow-hidden"
+               class="upload-slot-empty relative shrink-0 w-[112px] h-[112px] bg-white rounded-2xl shadow-lg border-2 border-dashed border-emerald-200 flex flex-col items-center justify-center p-2 cursor-pointer transition-all hover:border-white overflow-hidden"
                onclick="triggerFileInput('input-logo1')"
                ondragover="onDragOver(event, this)"
                ondragleave="onDragLeave(event, this)"
@@ -341,27 +391,27 @@
               <svg class="w-5 h-5 mx-auto text-emerald-700/80 mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
               </svg>
-              <span class="block text-[9.5px] font-bold leading-tight text-slate-700">KAU &amp; Faculty<br/>Logo</span>
-              <span class="block text-[8.5px] font-mono text-slate-400 mt-0.5">logo.png</span>
+              <span class="block text-[11px] font-bold leading-tight text-slate-700">KAU &amp; Faculty<br/>Logo</span>
+              <span class="block text-[10px] text-slate-400 mt-0.5">logo.png</span>
             </div>
             <div class="replace-overlay absolute inset-0 bg-slate-900/70 flex items-center justify-center rounded-2xl">
-              <span class="bg-white text-slate-900 text-[10px] font-bold px-2.5 py-1 rounded-full shadow">Change Image</span>
+              <span class="bg-white text-slate-900 text-[11px] font-bold px-2.5 py-1 rounded-full shadow">Change Image</span>
             </div>
           </div>
 
           <!-- Center Title & Editable Metadata (Supervisor Removed) -->
           <div class="flex-1 text-center px-2">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 border border-white/25 backdrop-blur-sm text-[11px] font-bold tracking-[0.09em] uppercase text-white/95 mb-2">
+            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white/15 border border-white/25 backdrop-blur-sm text-[13px] font-bold tracking-wide uppercase text-white/95 mb-2.5">
               <span class="w-2 h-2 rounded-full bg-theme-alert ring-2 ring-white/40"></span>
-              MEDICAL BIOLOGY (PHY101) &bull; FACULTY OF MEDICINE, KING ABDULAZIZ UNIVERSITY
+              Medical Biology (PHY101) &bull; Faculty of Medicine, King Abdulaziz University
             </div>
 
-            <h1 class="text-[28px] sm:text-[35px] font-extrabold tracking-tight leading-[1.14] text-white drop-shadow-sm">
+            <h1 class="text-[32px] sm:text-[40px] font-bold leading-[1.12] text-white drop-shadow-sm">
               COVID-19: An Example of an Emerging Infectious Disease
             </h1>
 
             <div id="edit-header-meta"
-                 class="mt-3 inline-block px-4 py-1.5 rounded-full bg-black/20 border border-white/20 text-[13.5px] font-semibold text-white/95 tracking-wide"
+                 class="mt-3 inline-block px-5 py-1.5 rounded-full bg-black/20 border border-white/25 text-[15px] font-bold text-white/95 tracking-wide"
                  contenteditable="true"
                  data-edit-key="header_meta"
                  title="Click to edit Group or Semester">
@@ -371,7 +421,7 @@
 
           <!-- Right Optional 2nd Faculty Logo Slot (Hidden) -->
           <div id="slot-logo2"
-               class="hidden upload-slot-empty relative shrink-0 w-[108px] h-[108px] bg-white rounded-2xl shadow-lg border-2 border-dashed border-emerald-200 flex flex-col items-center justify-center p-2 cursor-pointer transition-all hover:border-white overflow-hidden"
+               class="hidden upload-slot-empty relative shrink-0 w-[112px] h-[112px] bg-white rounded-2xl shadow-lg border-2 border-dashed border-emerald-200 flex flex-col items-center justify-center p-2 cursor-pointer transition-all hover:border-white overflow-hidden"
                onclick="triggerFileInput('input-logo2')"
                ondragover="onDragOver(event, this)"
                ondragleave="onDragLeave(event, this)"
@@ -382,11 +432,11 @@
               <svg class="w-5 h-5 mx-auto text-emerald-700/80 mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
               </svg>
-              <span class="block text-[9.5px] font-bold leading-tight text-slate-700">2nd Faculty<br/>Logo</span>
-              <span class="block text-[8.5px] font-mono text-slate-400 mt-0.5">faculty-logo.png</span>
+              <span class="block text-[11px] font-bold leading-tight text-slate-700">2nd Faculty<br/>Logo</span>
+              <span class="block text-[10px] text-slate-400 mt-0.5">faculty-logo.png</span>
             </div>
             <div class="replace-overlay absolute inset-0 bg-slate-900/70 flex items-center justify-center rounded-2xl">
-              <span class="bg-white text-slate-900 text-[10px] font-bold px-2.5 py-1 rounded-full shadow">Change Image</span>
+              <span class="bg-white text-slate-900 text-[11px] font-bold px-2.5 py-1 rounded-full shadow">Change Image</span>
             </div>
           </div>
 
@@ -399,15 +449,12 @@
       <div class="p-6 space-y-6">
 
         <!-- ===================================================================
-             SECTION 01 — DEFINITION & EPIDEMIOLOGICAL BACKGROUND (CRISP & BRIEF)
+             SECTION 01 — DEFINITION & EPIDEMIOLOGICAL BACKGROUND
              =================================================================== -->
         <section aria-label="Definition and Epidemiological Background">
-          <div class="flex items-center gap-2.5 mb-3.5">
-            <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-md text-[12px] font-extrabold bg-theme-primary text-white tracking-wider">01</span>
-            <h2 class="text-[15px] font-extrabold uppercase tracking-[0.10em] text-theme-primary">
-              Definition &amp; Epidemiological Background
-            </h2>
-            <div class="flex-1 h-px bg-slate-300/80"></div>
+          <div class="section-banner">
+            <span class="section-num">01</span>
+            <h2 class="section-title">Definition &amp; Epidemiological Background</h2>
           </div>
 
           <div class="print-three-col grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -416,7 +463,7 @@
             <article class="academic-card rounded-2xl p-4 relative overflow-hidden flex flex-col">
               <div class="absolute top-0 left-0 right-0 h-1 bg-theme-accent"></div>
               <div class="flex items-start justify-between gap-2.5 mb-2.5">
-                <h3 class="text-[16.5px] font-extrabold text-theme-primary leading-snug">
+                <h3 class="text-[18px] font-bold text-theme-primary leading-snug">
                   Emerging Disease Criteria
                 </h3>
                 <div class="w-9 h-9 rounded-xl bg-theme-soft text-theme-accent flex items-center justify-center shrink-0 border border-theme-card">
@@ -426,14 +473,14 @@
                   </svg>
                 </div>
               </div>
-              <ul class="space-y-2 text-[14px] leading-[1.45] text-slate-800">
+              <ul class="space-y-2 text-[15px] leading-[1.42] text-slate-800">
                 <li class="flex items-start gap-2">
                   <span class="mt-2 w-1.5 h-1.5 rounded-full bg-theme-accent shrink-0"></span>
                   <span><strong class="text-theme-primary">Criteria:</strong> Newly identified or rapidly spreading infections.</span>
                 </li>
                 <li class="flex items-start gap-2">
                   <span class="mt-2 w-1.5 h-1.5 rounded-full bg-theme-accent shrink-0"></span>
-                  <span><strong class="text-theme-primary">SARS-CoV-2:</strong> Emerged in <strong class="text-slate-900">2019</strong>; spread globally <em class="text-slate-500 text-[12.5px]">(van Doorn, 2021)</em>.</span>
+                  <span><strong class="text-theme-primary">SARS-CoV-2:</strong> Emerged in <strong class="text-slate-900">2019</strong>; spread globally <em class="text-slate-500 text-[13.5px]">(van Doorn, 2021)</em>.</span>
                 </li>
               </ul>
             </article>
@@ -442,7 +489,7 @@
             <article class="academic-card rounded-2xl p-4 relative overflow-hidden flex flex-col">
               <div class="absolute top-0 left-0 right-0 h-1 bg-theme-primary"></div>
               <div class="flex items-start justify-between gap-2.5 mb-2.5">
-                <h3 class="text-[16.5px] font-extrabold text-theme-primary leading-snug">
+                <h3 class="text-[18px] font-bold text-theme-primary leading-snug">
                   Zoonotic Origin
                 </h3>
                 <div class="w-9 h-9 rounded-xl bg-theme-soft text-theme-primary flex items-center justify-center shrink-0 border border-theme-card">
@@ -452,14 +499,14 @@
                   </svg>
                 </div>
               </div>
-              <ul class="space-y-2 text-[14px] leading-[1.45] text-slate-800">
+              <ul class="space-y-2 text-[15px] leading-[1.42] text-slate-800">
                 <li class="flex items-start gap-2">
                   <span class="mt-2 w-1.5 h-1.5 rounded-full bg-theme-primary shrink-0"></span>
                   <span><strong class="text-theme-primary">First Detected:</strong> <strong class="text-slate-900">Wuhan, China</strong> (Dec 2019).</span>
                 </li>
                 <li class="flex items-start gap-2">
                   <span class="mt-2 w-1.5 h-1.5 rounded-full bg-theme-primary shrink-0"></span>
-                  <span><strong class="text-theme-primary">Source:</strong> Likely <strong class="text-slate-900">zoonotic (bats)</strong>; exact origin unconfirmed <em class="text-slate-500 text-[12.5px]">(WHO, 2025d)</em>.</span>
+                  <span><strong class="text-theme-primary">Source:</strong> Likely <strong class="text-slate-900">zoonotic (bats)</strong>; exact origin unconfirmed <em class="text-slate-500 text-[13.5px]">(WHO, 2025d)</em>.</span>
                 </li>
               </ul>
             </article>
@@ -468,7 +515,7 @@
             <article class="academic-card rounded-2xl p-4 relative overflow-hidden flex flex-col">
               <div class="absolute top-0 left-0 right-0 h-1 bg-theme-alert"></div>
               <div class="flex items-start justify-between gap-2.5 mb-2.5">
-                <h3 class="text-[16.5px] font-extrabold text-theme-primary leading-snug">
+                <h3 class="text-[18px] font-bold text-theme-primary leading-snug">
                   Primary Transmission
                 </h3>
                 <div class="w-9 h-9 rounded-xl bg-theme-alert-tint text-theme-alert flex items-center justify-center shrink-0 border border-rose-200/70">
@@ -479,14 +526,14 @@
                   </svg>
                 </div>
               </div>
-              <ul class="space-y-2 text-[14px] leading-[1.45] text-slate-800">
+              <ul class="space-y-2 text-[15px] leading-[1.42] text-slate-800">
                 <li class="flex items-start gap-2">
                   <span class="mt-2 w-1.5 h-1.5 rounded-full bg-theme-alert shrink-0"></span>
                   <span><strong class="text-theme-primary">Route:</strong> <strong class="text-slate-900">Respiratory particles</strong> (breathing, talking, coughing, sneezing).</span>
                 </li>
                 <li class="flex items-start gap-2">
                   <span class="mt-2 w-1.5 h-1.5 rounded-full bg-theme-alert shrink-0"></span>
-                  <span><strong class="text-theme-primary">High Risk:</strong> <strong class="text-slate-900">Crowded, poorly ventilated</strong> indoor spaces <em class="text-slate-500 text-[12.5px]">(WHO, 2020)</em>.</span>
+                  <span><strong class="text-theme-primary">High Risk:</strong> <strong class="text-slate-900">Crowded, poorly ventilated</strong> indoor spaces <em class="text-slate-500 text-[13.5px]">(WHO, 2020)</em>.</span>
                 </li>
               </ul>
             </article>
@@ -495,15 +542,12 @@
         </section>
 
         <!-- ===================================================================
-             SECTION 02 — VIRAL ARCHITECTURE & HOST CELL ENTRY (CRISP & BRIEF)
+             SECTION 02 — VIRAL ARCHITECTURE & HOST CELL ENTRY
              =================================================================== -->
         <section aria-label="Viral Architecture and Host Cell Entry">
-          <div class="flex items-center gap-2.5 mb-3.5">
-            <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-md text-[12px] font-extrabold bg-theme-primary text-white tracking-wider">02</span>
-            <h2 class="text-[15px] font-extrabold uppercase tracking-[0.10em] text-theme-primary">
-              Viral Architecture &amp; Host Cell Entry
-            </h2>
-            <div class="flex-1 h-px bg-slate-300/80"></div>
+          <div class="section-banner">
+            <span class="section-num">02</span>
+            <h2 class="section-title">Viral Architecture &amp; Host Cell Entry</h2>
           </div>
 
           <div class="split-48-52 items-stretch">
@@ -514,7 +558,7 @@
               <!-- Card A: SARS-CoV-2 Structure -->
               <article class="academic-card rounded-2xl p-4 relative overflow-hidden">
                 <div class="flex items-center justify-between gap-2 mb-2.5">
-                  <h3 class="text-[16.5px] font-extrabold text-theme-primary">SARS-CoV-2 Structure</h3>
+                  <h3 class="text-[18px] font-bold text-theme-primary">SARS-CoV-2 Structure</h3>
                   <div class="w-8 h-8 rounded-lg bg-theme-soft text-theme-accent flex items-center justify-center shrink-0 border border-theme-card">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                       <circle cx="12" cy="12" r="5" />
@@ -524,39 +568,39 @@
                 </div>
 
                 <div class="px-3 py-2 rounded-xl bg-theme-soft border-l-4 border-theme-accent mb-3">
-                  <p class="text-[14px] text-slate-900 leading-snug">
-                    Enveloped <strong class="text-theme-primary">+ssRNA</strong> virus <em class="text-slate-500 text-[12.5px]">(Yang and Rao, 2021)</em>.
+                  <p class="text-[15px] text-slate-900 leading-snug">
+                    Enveloped <strong class="text-theme-primary">+ssRNA</strong> virus <em class="text-slate-500 text-[13.5px]">(Yang and Rao, 2021)</em>.
                   </p>
                 </div>
 
                 <!-- 2x2 Structural Protein Mini-Grid -->
                 <div class="grid grid-cols-2 gap-2.5">
                   <div class="p-2.5 rounded-xl bg-rose-50/70 border border-rose-200/80 flex items-start gap-2.5">
-                    <span class="w-7 h-7 rounded-lg bg-theme-alert text-white font-display font-extrabold text-xs flex items-center justify-center shrink-0 shadow-sm">S</span>
+                    <span class="w-7 h-7 rounded-lg bg-theme-alert text-white font-bold text-[14px] flex items-center justify-center shrink-0 shadow-sm">S</span>
                     <div>
-                      <div class="text-[13.5px] font-extrabold text-slate-900 leading-tight">Spike (S)</div>
-                      <p class="text-[13px] text-slate-700 leading-snug mt-0.5">Host receptor entry.</p>
+                      <div class="text-[14.5px] font-bold text-slate-900 leading-tight">Spike (S)</div>
+                      <p class="text-[13.5px] text-slate-700 leading-snug mt-0.5">Host receptor entry.</p>
                     </div>
                   </div>
                   <div class="p-2.5 rounded-xl bg-teal-50/70 border border-teal-200/80 flex items-start gap-2.5">
-                    <span class="w-7 h-7 rounded-lg bg-theme-accent text-white font-display font-extrabold text-xs flex items-center justify-center shrink-0 shadow-sm">M</span>
+                    <span class="w-7 h-7 rounded-lg bg-theme-accent text-white font-bold text-[14px] flex items-center justify-center shrink-0 shadow-sm">M</span>
                     <div>
-                      <div class="text-[13.5px] font-extrabold text-slate-900 leading-tight">Membrane (M)</div>
-                      <p class="text-[13px] text-slate-700 leading-snug mt-0.5">Shapes the virion.</p>
+                      <div class="text-[14.5px] font-bold text-slate-900 leading-tight">Membrane (M)</div>
+                      <p class="text-[13.5px] text-slate-700 leading-snug mt-0.5">Shapes the virion.</p>
                     </div>
                   </div>
                   <div class="p-2.5 rounded-xl bg-amber-50/75 border border-amber-200/80 flex items-start gap-2.5">
-                    <span class="w-7 h-7 rounded-lg bg-amber-600 text-white font-display font-extrabold text-xs flex items-center justify-center shrink-0 shadow-sm">E</span>
+                    <span class="w-7 h-7 rounded-lg bg-amber-600 text-white font-bold text-[14px] flex items-center justify-center shrink-0 shadow-sm">E</span>
                     <div>
-                      <div class="text-[13.5px] font-extrabold text-slate-900 leading-tight">Envelope (E)</div>
-                      <p class="text-[13px] text-slate-700 leading-snug mt-0.5">Assembly &amp; budding.</p>
+                      <div class="text-[14.5px] font-bold text-slate-900 leading-tight">Envelope (E)</div>
+                      <p class="text-[13.5px] text-slate-700 leading-snug mt-0.5">Assembly &amp; budding.</p>
                     </div>
                   </div>
                   <div class="p-2.5 rounded-xl bg-emerald-50/75 border border-emerald-200/80 flex items-start gap-2.5">
-                    <span class="w-7 h-7 rounded-lg bg-theme-secondary text-white font-display font-extrabold text-xs flex items-center justify-center shrink-0 shadow-sm">N</span>
+                    <span class="w-7 h-7 rounded-lg bg-theme-secondary text-white font-bold text-[14px] flex items-center justify-center shrink-0 shadow-sm">N</span>
                     <div>
-                      <div class="text-[13.5px] font-extrabold text-slate-900 leading-tight">Nucleocapsid (N)</div>
-                      <p class="text-[13px] text-slate-700 leading-snug mt-0.5">Protects viral RNA.</p>
+                      <div class="text-[14.5px] font-bold text-slate-900 leading-tight">Nucleocapsid (N)</div>
+                      <p class="text-[13.5px] text-slate-700 leading-snug mt-0.5">Protects viral RNA.</p>
                     </div>
                   </div>
                 </div>
@@ -565,26 +609,26 @@
               <!-- Card B: Spike–ACE2 Binding & Cellular Entry -->
               <article class="academic-card rounded-2xl p-4 flex-1 flex flex-col justify-between">
                 <div>
-                  <h3 class="text-[16.5px] font-extrabold text-theme-primary mb-3">
+                  <h3 class="text-[18px] font-bold text-theme-primary mb-3">
                     Spike&ndash;ACE2 Binding &amp; Cellular Entry
                   </h3>
-                  <ul class="space-y-2.5 text-[14px] leading-[1.45] text-slate-800">
+                  <ul class="space-y-2.5 text-[15px] leading-[1.42] text-slate-800">
                     <li class="p-2.5 rounded-xl bg-slate-50/90 border border-slate-200/80 border-l-[3.5px] border-l-[var(--primary)]">
-                      <strong class="text-theme-primary">Subunits:</strong> <strong>S1 (RBD)</strong> binds receptors; <strong>S2</strong> drives membrane fusion <em class="text-slate-500 text-[12.5px]">(Jackson et al., 2022)</em>.
+                      <strong class="text-theme-primary">Subunits:</strong> <strong>S1 (RBD)</strong> binds receptors; <strong>S2</strong> drives membrane fusion <em class="text-slate-500 text-[13.5px]">(Jackson et al., 2022)</em>.
                     </li>
                     <li class="p-2.5 rounded-xl bg-slate-50/90 border border-slate-200/80 border-l-[3.5px] border-l-[var(--accent)]">
-                      <strong class="text-theme-primary">Tropism:</strong> <strong>RBD&ndash;ACE2</strong> binding selects target host cells <em class="text-slate-500 text-[12.5px]">(Jackson et al., 2022)</em>.
+                      <strong class="text-theme-primary">Tropism:</strong> <strong>RBD&ndash;ACE2</strong> binding selects target host cells <em class="text-slate-500 text-[13.5px]">(Jackson et al., 2022)</em>.
                     </li>
                     <li class="p-2.5 rounded-xl bg-slate-50/90 border border-slate-200/80 border-l-[3.5px] border-l-[var(--alert)]">
-                      <strong class="text-theme-alert">TMPRSS2:</strong> Cleaves <strong>S2&prime;</strong> for direct membrane fusion <em class="text-slate-500 text-[12.5px]">(Jackson et al., 2022)</em>.
+                      <strong class="text-theme-alert">TMPRSS2:</strong> Cleaves <strong>S2&prime;</strong> for direct membrane fusion <em class="text-slate-500 text-[13.5px]">(Jackson et al., 2022)</em>.
                     </li>
                   </ul>
                 </div>
 
                 <div class="mt-3 p-2.5 rounded-xl bg-theme-soft border border-theme-card flex items-start gap-2.5">
-                  <span class="px-2 py-0.5 rounded-md bg-theme-accent text-white text-[11px] font-extrabold uppercase tracking-wider shrink-0 mt-0.5">Endosomal</span>
-                  <p class="text-[13.5px] leading-[1.42] text-slate-800">
-                    Low/absent TMPRSS2 &rarr; entry via <strong>endocytosis</strong> <em class="text-slate-500 text-[12.5px]">(Jackson et al., 2022)</em>.
+                  <span class="px-2.5 py-0.5 rounded-md bg-theme-accent text-white text-[12px] font-bold uppercase tracking-wide shrink-0 mt-0.5">Endosomal</span>
+                  <p class="text-[14.5px] leading-[1.4] text-slate-800">
+                    Low/absent TMPRSS2 &rarr; entry via <strong>endocytosis</strong> <em class="text-slate-500 text-[13.5px]">(Jackson et al., 2022)</em>.
                   </p>
                 </div>
               </article>
@@ -594,10 +638,10 @@
             <!-- RIGHT COLUMN (52%): Tall Portrait Fig. 1 -->
             <article class="academic-card rounded-2xl p-4 flex flex-col h-full">
               <div class="flex items-center justify-between mb-2.5">
-                <span class="text-[14px] font-extrabold uppercase tracking-wider text-theme-accent">
+                <span class="text-[16px] font-bold text-theme-accent">
                   Genome Organization &amp; Viral Life Cycle
                 </span>
-                <span class="text-[13.5px] font-extrabold px-3 py-1 rounded-full bg-theme-soft text-theme-primary border border-theme-card">
+                <span class="text-[15px] font-bold px-3.5 py-0.5 rounded-full bg-theme-soft text-theme-primary border border-theme-card">
                   Fig. 1
                 </span>
               </div>
@@ -616,17 +660,17 @@
                       <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z" />
                     </svg>
                   </div>
-                  <p class="text-sm font-bold text-slate-800 mb-0.5">Upload Fig. 1 (<span class="font-mono text-theme-accent">part1.png</span>)</p>
-                  <p class="text-[11.5px] text-slate-500">Click or drag-and-drop portrait diagram here.</p>
+                  <p class="text-[15px] font-bold text-slate-800 mb-0.5">Upload Fig. 1 (<span class="text-theme-accent">part1.png</span>)</p>
+                  <p class="text-[13px] text-slate-500">Click or drag-and-drop portrait diagram here.</p>
                 </div>
                 <div class="replace-overlay absolute inset-0 bg-slate-900/55 flex items-center justify-center rounded-xl">
-                  <span class="bg-white text-slate-900 text-xs font-bold px-4 py-2 rounded-full shadow-lg">Change Image</span>
+                  <span class="bg-white text-slate-900 text-[13px] font-bold px-4 py-2 rounded-full shadow-lg">Change Image</span>
                 </div>
               </div>
 
               <div class="mt-3 pt-2.5 border-t border-slate-200/80">
-                <p class="text-[15px] font-semibold text-slate-800 leading-snug">
-                  <strong class="text-theme-primary font-extrabold">Fig. 1:</strong> SARS-CoV-2 genome organization, structural proteins, and viral life cycle <em class="text-slate-600 font-normal">(Yang and Rao, 2021)</em>.
+                <p class="text-[16px] font-bold text-slate-800 leading-snug">
+                  <strong class="text-theme-primary">Fig. 1:</strong> <span class="font-normal">SARS-CoV-2 genome organization, structural proteins, and viral life cycle</span> <em class="text-slate-600 font-normal">(Yang and Rao, 2021)</em>.
                 </p>
               </div>
             </article>
@@ -635,15 +679,12 @@
         </section>
 
         <!-- ===================================================================
-             SECTION 03 — INTRACELLULAR VIRAL REPLICATION & MATURATION (CRISP & BRIEF)
+             SECTION 03 — INTRACELLULAR VIRAL REPLICATION & MATURATION
              =================================================================== -->
         <section aria-label="Intracellular Viral Replication and Maturation">
-          <div class="flex items-center gap-2.5 mb-3.5">
-            <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-md text-[12px] font-extrabold bg-theme-primary text-white tracking-wider">03</span>
-            <h2 class="text-[15px] font-extrabold uppercase tracking-[0.10em] text-theme-primary">
-              Intracellular Viral Replication &amp; Maturation
-            </h2>
-            <div class="flex-1 h-px bg-slate-300/80"></div>
+          <div class="section-banner">
+            <span class="section-num">03</span>
+            <h2 class="section-title">Intracellular Viral Replication &amp; Maturation</h2>
           </div>
 
           <div class="academic-card rounded-2xl p-5 relative overflow-hidden">
@@ -654,11 +695,11 @@
 
               <div class="rounded-xl p-3.5 bg-theme-soft border border-theme-card flex flex-col">
                 <div class="flex items-center gap-2 mb-1.5">
-                  <span class="px-2 py-0.5 rounded-md bg-theme-primary text-white text-[11px] font-extrabold shrink-0">01</span>
-                  <h3 class="text-[14.5px] font-extrabold text-theme-primary leading-tight">RNA Release</h3>
+                  <span class="px-2 py-0.5 rounded-md bg-theme-primary text-white text-[12px] font-bold shrink-0">01</span>
+                  <h3 class="text-[16px] font-bold text-theme-primary leading-tight">RNA Release</h3>
                 </div>
-                <p class="text-[13.5px] leading-[1.42] text-slate-800">
-                  Viral <strong>+ssRNA</strong> enters cytoplasm <em class="text-slate-500 text-[12px]">(V'kovski et al., 2021)</em>.
+                <p class="text-[14.5px] leading-[1.4] text-slate-800">
+                  Viral <strong>+ssRNA</strong> enters cytoplasm <em class="text-slate-500 text-[13px]">(V'kovski et al., 2021)</em>.
                 </p>
               </div>
 
@@ -670,11 +711,11 @@
 
               <div class="rounded-xl p-3.5 bg-theme-soft border border-theme-card flex flex-col">
                 <div class="flex items-center gap-2 mb-1.5">
-                  <span class="px-2 py-0.5 rounded-md bg-theme-accent text-white text-[11px] font-extrabold shrink-0">02</span>
-                  <h3 class="text-[14.5px] font-extrabold text-theme-primary leading-tight">Enzymes</h3>
+                  <span class="px-2 py-0.5 rounded-md bg-theme-accent text-white text-[12px] font-bold shrink-0">02</span>
+                  <h3 class="text-[16px] font-bold text-theme-primary leading-tight">Enzymes</h3>
                 </div>
-                <p class="text-[13.5px] leading-[1.42] text-slate-800">
-                  Host ribosomes translate RNA into <strong>RdRp</strong> <em class="text-slate-500 text-[12px]">(V'kovski et al., 2021)</em>.
+                <p class="text-[14.5px] leading-[1.4] text-slate-800">
+                  Host ribosomes translate RNA into <strong>RdRp</strong> <em class="text-slate-500 text-[13px]">(V'kovski et al., 2021)</em>.
                 </p>
               </div>
 
@@ -686,11 +727,11 @@
 
               <div class="rounded-xl p-3.5 bg-theme-soft border border-theme-card flex flex-col">
                 <div class="flex items-center gap-2 mb-1.5">
-                  <span class="px-2 py-0.5 rounded-md bg-theme-secondary text-white text-[11px] font-extrabold shrink-0">03</span>
-                  <h3 class="text-[14.5px] font-extrabold text-theme-primary leading-tight">Synthesis</h3>
+                  <span class="px-2 py-0.5 rounded-md bg-theme-secondary text-white text-[12px] font-bold shrink-0">03</span>
+                  <h3 class="text-[16px] font-bold text-theme-primary leading-tight">Synthesis</h3>
                 </div>
-                <p class="text-[13.5px] leading-[1.42] text-slate-800">
-                  <strong>RdRp</strong> copies RNA; host builds <strong>S, M, E, N</strong> <em class="text-slate-500 text-[12px]">(V'kovski et al., 2021)</em>.
+                <p class="text-[14.5px] leading-[1.4] text-slate-800">
+                  <strong>RdRp</strong> copies RNA; host builds <strong>S, M, E, N</strong> <em class="text-slate-500 text-[13px]">(V'kovski et al., 2021)</em>.
                 </p>
               </div>
 
@@ -702,11 +743,11 @@
 
               <div class="rounded-xl p-3.5 bg-theme-alert-tint border border-rose-200/80 flex flex-col">
                 <div class="flex items-center gap-2 mb-1.5">
-                  <span class="px-2 py-0.5 rounded-md bg-theme-alert text-white text-[11px] font-extrabold shrink-0">04</span>
-                  <h3 class="text-[14.5px] font-extrabold text-theme-alert leading-tight">Release</h3>
+                  <span class="px-2 py-0.5 rounded-md bg-theme-alert text-white text-[12px] font-bold shrink-0">04</span>
+                  <h3 class="text-[16px] font-bold text-theme-alert leading-tight">Release</h3>
                 </div>
-                <p class="text-[13.5px] leading-[1.42] text-slate-800">
-                  Virions assemble and exit via <strong>exocytosis</strong> <em class="text-slate-500 text-[12px]">(V'kovski et al., 2021)</em>.
+                <p class="text-[14.5px] leading-[1.4] text-slate-800">
+                  Virions assemble and exit via <strong>exocytosis</strong> <em class="text-slate-500 text-[13px]">(V'kovski et al., 2021)</em>.
                 </p>
               </div>
 
@@ -728,17 +769,17 @@
                       <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z" />
                     </svg>
                   </div>
-                  <p class="text-sm font-bold text-slate-800 mb-0.5">Upload Fig. 2 (<span class="font-mono text-theme-accent">part 2.png</span> / <span class="font-mono text-theme-accent">part2.png</span>)</p>
-                  <p class="text-[11.5px] text-slate-500">Click or drag-and-drop landscape maturation pathway figure here.</p>
+                  <p class="text-[15px] font-bold text-slate-800 mb-0.5">Upload Fig. 2 (<span class="text-theme-accent">part 2.png</span> / <span class="text-theme-accent">part2.png</span>)</p>
+                  <p class="text-[13px] text-slate-500">Click or drag-and-drop landscape maturation pathway figure here.</p>
                 </div>
                 <div class="replace-overlay absolute inset-0 bg-slate-900/55 flex items-center justify-center rounded-xl">
-                  <span class="bg-white text-slate-900 text-xs font-bold px-4 py-2 rounded-full shadow-lg">Change Image</span>
+                  <span class="bg-white text-slate-900 text-[13px] font-bold px-4 py-2 rounded-full shadow-lg">Change Image</span>
                 </div>
               </div>
 
               <div class="mt-3 pt-2.5 border-t border-slate-200/80">
-                <p class="text-[15px] font-semibold text-slate-800 leading-snug">
-                  <strong class="text-theme-primary font-extrabold">Fig. 2:</strong> Coronavirus structure, assembly, and maturation pathway <em class="text-slate-600 font-normal">(Jackson et al., 2022)</em>.
+                <p class="text-[16px] font-bold text-slate-800 leading-snug">
+                  <strong class="text-theme-primary">Fig. 2:</strong> <span class="font-normal">Coronavirus structure, assembly, and maturation pathway</span> <em class="text-slate-600 font-normal">(Jackson et al., 2022)</em>.
                 </p>
               </div>
             </div>
@@ -748,15 +789,12 @@
 
         <!-- ===================================================================
              SECTION 04 — PATHOPHYSIOLOGY: ALVEOLAR INJURY, IMMUNITY & CYTOKINE STORM
-             (WORDING KEPT UNTOUCHED FOR TEAMMATES; FONT SIZES ENLARGED FOR CLARITY)
+             (WORDING KEPT UNTOUCHED FOR TEAMMATES)
              =================================================================== -->
         <section aria-label="Pathophysiology: Alveolar Injury, Immunity and Cytokine Storm">
-          <div class="flex items-center gap-2.5 mb-3.5">
-            <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-md text-[12px] font-extrabold bg-theme-alert text-white tracking-wider">04</span>
-            <h2 class="text-[15px] font-extrabold uppercase tracking-[0.10em] text-theme-primary">
-              Pathophysiology: Alveolar Injury, Immunity &amp; Cytokine Storm
-            </h2>
-            <div class="flex-1 h-px bg-slate-300/80"></div>
+          <div class="section-banner alert-banner">
+            <span class="section-num">04</span>
+            <h2 class="section-title">Pathophysiology: Alveolar Injury, Immunity &amp; Cytokine Storm</h2>
           </div>
 
           <!-- Top 2-Column Split: Left 46% Fig. 3, Right 54% Alveolar Injury + Cytokine Storm -->
@@ -765,10 +803,10 @@
             <!-- LEFT COLUMN (46%): Tall Portrait Fig. 3 -->
             <article class="academic-card rounded-2xl p-4 flex flex-col h-full">
               <div class="flex items-center justify-between mb-2.5">
-                <span class="text-[14px] font-extrabold uppercase tracking-wider text-theme-alert">
+                <span class="text-[16px] font-bold text-theme-alert">
                   Alveolar Pathology &amp; Inflammatory Edema
                 </span>
-                <span class="text-[13.5px] font-extrabold px-3 py-1 rounded-full bg-theme-alert-tint text-theme-alert border border-rose-200">
+                <span class="text-[15px] font-bold px-3.5 py-0.5 rounded-full bg-theme-alert-tint text-theme-alert border border-rose-200">
                   Fig. 3
                 </span>
               </div>
@@ -787,17 +825,17 @@
                       <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z" />
                     </svg>
                   </div>
-                  <p class="text-sm font-bold text-slate-800 mb-0.5">Upload Fig. 3 (<span class="font-mono text-theme-alert">part3.png</span>)</p>
-                  <p class="text-[11.5px] text-slate-500">Click or drag-and-drop alveolar injury diagram here.</p>
+                  <p class="text-[15px] font-bold text-slate-800 mb-0.5">Upload Fig. 3 (<span class="text-theme-alert">part3.png</span>)</p>
+                  <p class="text-[13px] text-slate-500">Click or drag-and-drop alveolar injury diagram here.</p>
                 </div>
                 <div class="replace-overlay absolute inset-0 bg-slate-900/55 flex items-center justify-center rounded-xl">
-                  <span class="bg-white text-slate-900 text-xs font-bold px-4 py-2 rounded-full shadow-lg">Change Image</span>
+                  <span class="bg-white text-slate-900 text-[13px] font-bold px-4 py-2 rounded-full shadow-lg">Change Image</span>
                 </div>
               </div>
 
               <div class="mt-3 pt-2.5 border-t border-slate-200/80">
-                <p class="text-[15px] font-semibold text-slate-800 leading-snug">
-                  <strong class="text-theme-primary font-extrabold">Fig. 3:</strong> Schematic progression of SARS-CoV-2 alveolar injury and inflammatory response <em class="text-slate-600 font-normal">(Batah and Fabro, 2021)</em>.
+                <p class="text-[16px] font-bold text-slate-800 leading-snug">
+                  <strong class="text-theme-primary">Fig. 3:</strong> <span class="font-normal">Schematic progression of SARS-CoV-2 alveolar injury and inflammatory response</span> <em class="text-slate-600 font-normal">(Batah and Fabro, 2021)</em>.
                 </p>
               </div>
             </article>
@@ -808,7 +846,7 @@
               <!-- Right Top Card: Alveolar Injury Cascade (4 Connected Steps) -->
               <article class="academic-card rounded-2xl p-4">
                 <div class="flex items-center justify-between gap-2 mb-3">
-                  <h3 class="text-[16.5px] font-extrabold text-theme-primary">Alveolar Injury Cascade</h3>
+                  <h3 class="text-[18px] font-bold text-theme-primary">Alveolar Injury Cascade</h3>
                   <div class="w-8 h-8 rounded-lg bg-theme-soft text-theme-accent flex items-center justify-center shrink-0 border border-theme-card">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v6m0 0l-3 2.5M12 10l3 2.5M9 12.5C6.5 12 4 14.5 4 17.5 4 19.5 5.5 20.5 7 20c1.5-.5 2-1.8 2-3.5v-4zm6 0c2.5-.5 5 2 5 5 0 2-1.5 3-3 2.5-1.5-.5-2-1.8-2-3.5v-4z" />
@@ -818,27 +856,27 @@
 
                 <div class="relative pl-6 space-y-2.5 before:content-[''] before:absolute before:left-[10px] before:top-3 before:bottom-3 before:w-0.5 before:bg-gradient-to-b before:from-[var(--primary)] before:via-[var(--accent)] before:to-[var(--alert)]">
                   <div class="relative p-2.5 rounded-xl bg-theme-soft border border-theme-card">
-                    <span class="absolute -left-[22px] top-3 w-4 h-4 rounded-full bg-theme-primary text-white text-[10px] font-extrabold flex items-center justify-center ring-2 ring-white">1</span>
-                    <p class="text-[13.8px] leading-[1.48] text-slate-800">
-                      <strong class="text-theme-primary">Viral Targeting:</strong> Targets <strong>type II pneumocytes</strong> via <strong>ACE2</strong> and <strong>TMPRSS2</strong> <em class="text-slate-500 text-[12.5px]">(Borczuk and Yantiss, 2022)</em>.
+                    <span class="absolute -left-[22px] top-3 w-4 h-4 rounded-full bg-theme-primary text-white text-[11px] font-bold flex items-center justify-center ring-2 ring-white">1</span>
+                    <p class="text-[14.8px] leading-[1.44] text-slate-800">
+                      <strong class="text-theme-primary">Viral Targeting:</strong> Targets <strong>type II pneumocytes</strong> via <strong>ACE2</strong> and <strong>TMPRSS2</strong> <em class="text-slate-500 text-[13.5px]">(Borczuk and Yantiss, 2022)</em>.
                     </p>
                   </div>
                   <div class="relative p-2.5 rounded-xl bg-theme-soft border border-theme-card">
-                    <span class="absolute -left-[22px] top-3 w-4 h-4 rounded-full bg-theme-accent text-white text-[10px] font-extrabold flex items-center justify-center ring-2 ring-white">2</span>
-                    <p class="text-[13.8px] leading-[1.48] text-slate-800">
-                      <strong class="text-theme-primary">Pneumocyte Destruction:</strong> Viral replication destroys infected cells &rarr; <strong>surfactant loss</strong> &rarr; <strong>alveolar collapse</strong> <em class="text-slate-500 text-[12.5px]">(Mason, 2020)</em>.
+                    <span class="absolute -left-[22px] top-3 w-4 h-4 rounded-full bg-theme-accent text-white text-[11px] font-bold flex items-center justify-center ring-2 ring-white">2</span>
+                    <p class="text-[14.8px] leading-[1.44] text-slate-800">
+                      <strong class="text-theme-primary">Pneumocyte Destruction:</strong> Viral replication destroys infected cells &rarr; <strong>surfactant loss</strong> &rarr; <strong>alveolar collapse</strong> <em class="text-slate-500 text-[13.5px]">(Mason, 2020)</em>.
                     </p>
                   </div>
                   <div class="relative p-2.5 rounded-xl bg-amber-50/75 border border-amber-200/80">
-                    <span class="absolute -left-[22px] top-3 w-4 h-4 rounded-full bg-amber-600 text-white text-[10px] font-extrabold flex items-center justify-center ring-2 ring-white">3</span>
-                    <p class="text-[13.8px] leading-[1.48] text-slate-800">
-                      <strong class="text-amber-900">Barrier Leakage:</strong> Local inflammation damages the alveolar lining &rarr; <strong>vascular barrier leaks</strong> fill alveoli with fluid <em class="text-slate-500 text-[12.5px]">(Batah and Fabro, 2021)</em>.
+                    <span class="absolute -left-[22px] top-3 w-4 h-4 rounded-full bg-amber-600 text-white text-[11px] font-bold flex items-center justify-center ring-2 ring-white">3</span>
+                    <p class="text-[14.8px] leading-[1.44] text-slate-800">
+                      <strong class="text-amber-900">Barrier Leakage:</strong> Local inflammation damages the alveolar lining &rarr; <strong>vascular barrier leaks</strong> fill alveoli with fluid <em class="text-slate-500 text-[13.5px]">(Batah and Fabro, 2021)</em>.
                     </p>
                   </div>
                   <div class="relative p-2.5 rounded-xl bg-theme-alert-tint border border-rose-200/90">
-                    <span class="absolute -left-[22px] top-3 w-4 h-4 rounded-full bg-theme-alert text-white text-[10px] font-extrabold flex items-center justify-center ring-2 ring-white">4</span>
-                    <p class="text-[13.8px] leading-[1.48] text-slate-800">
-                      <strong class="text-theme-alert">Gas Exchange Failure:</strong> <strong>Hyaline membrane</strong> formation severely impairs oxygen exchange <em class="text-slate-500 text-[12.5px]">(Batah and Fabro, 2021)</em>.
+                    <span class="absolute -left-[22px] top-3 w-4 h-4 rounded-full bg-theme-alert text-white text-[11px] font-bold flex items-center justify-center ring-2 ring-white">4</span>
+                    <p class="text-[14.8px] leading-[1.44] text-slate-800">
+                      <strong class="text-theme-alert">Gas Exchange Failure:</strong> <strong>Hyaline membrane</strong> formation severely impairs oxygen exchange <em class="text-slate-500 text-[13.5px]">(Batah and Fabro, 2021)</em>.
                     </p>
                   </div>
                 </div>
@@ -849,8 +887,8 @@
                 <div>
                   <div class="flex items-center justify-between gap-2 mb-2.5">
                     <div>
-                      <span class="block text-[10.5px] font-extrabold uppercase tracking-wider text-theme-alert">Hyperinflammatory Cascade</span>
-                      <h3 class="text-[16.5px] font-extrabold text-theme-alert leading-tight">Cytokine Storm &amp; Hyperinflammation</h3>
+                      <span class="block text-[11.5px] font-bold uppercase tracking-wider text-theme-alert">Hyperinflammatory Cascade</span>
+                      <h3 class="text-[18px] font-bold text-theme-alert leading-tight">Cytokine Storm &amp; Hyperinflammation</h3>
                     </div>
                     <div class="w-8 h-8 rounded-lg bg-rose-100/90 text-theme-alert flex items-center justify-center shrink-0 border border-rose-200">
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -859,26 +897,26 @@
                     </div>
                   </div>
 
-                  <ul class="space-y-2 text-[13.8px] leading-[1.48] text-slate-800">
+                  <ul class="space-y-2 text-[14.8px] leading-[1.44] text-slate-800">
                     <li class="flex items-start gap-2">
                       <span class="mt-2 w-1.5 h-1.5 rounded-full bg-theme-alert shrink-0"></span>
-                      <span><strong class="text-slate-900">Uncontrolled Hyperinflammation:</strong> Macrophages and monocytes secrete excessive <strong>IL-1&beta;, TNF-&alpha;, IFN-&gamma;, and CXCL10</strong> <em class="text-slate-500 text-[12.5px]">(Nasrollahi et al., 2023)</em>.</span>
+                      <span><strong class="text-slate-900">Uncontrolled Hyperinflammation:</strong> Macrophages and monocytes secrete excessive <strong>IL-1&beta;, TNF-&alpha;, IFN-&gamma;, and CXCL10</strong> <em class="text-slate-500 text-[13.5px]">(Nasrollahi et al., 2023)</em>.</span>
                     </li>
                     <li class="flex items-start gap-2">
                       <span class="mt-2 w-1.5 h-1.5 rounded-full bg-theme-alert shrink-0"></span>
-                      <span><strong class="text-slate-900">Cascade Amplification:</strong> <strong>IL-6, CXCL10, and activated macrophages</strong> amplify systemic inflammation <em class="text-slate-500 text-[12.5px]">(Coperchini, Chiovato and Rotondi, 2021)</em>.</span>
+                      <span><strong class="text-slate-900">Cascade Amplification:</strong> <strong>IL-6, CXCL10, and activated macrophages</strong> amplify systemic inflammation <em class="text-slate-500 text-[13.5px]">(Coperchini, Chiovato and Rotondi, 2021)</em>.</span>
                     </li>
                     <li class="flex items-start gap-2">
                       <span class="mt-2 w-1.5 h-1.5 rounded-full bg-theme-alert shrink-0"></span>
-                      <span><strong class="text-slate-900">Progression to ARDS:</strong> Impaired <strong>type I interferon</strong> signaling allows unchecked <strong>TNF-&alpha; and IL-6</strong> surges, worsening lung injury and driving <strong>ARDS</strong> <em class="text-slate-500 text-[12.5px]">(Nasrollahi et al., 2023)</em>.</span>
+                      <span><strong class="text-slate-900">Progression to ARDS:</strong> Impaired <strong>type I interferon</strong> signaling allows unchecked <strong>TNF-&alpha; and IL-6</strong> surges, worsening lung injury and driving <strong>ARDS</strong> <em class="text-slate-500 text-[13.5px]">(Nasrollahi et al., 2023)</em>.</span>
                     </li>
                   </ul>
                 </div>
 
                 <div class="mt-3 p-2.5 rounded-xl bg-white border border-rose-200/90 shadow-sm flex items-start gap-2.5">
-                  <span class="px-2 py-0.5 rounded-md bg-theme-alert text-white text-[10.5px] font-extrabold uppercase tracking-wider shrink-0 mt-0.5">Clinical Callout</span>
-                  <p class="text-[13.5px] leading-[1.45] text-slate-800">
-                    <strong>Tocilizumab</strong> (anti-IL-6 monoclonal antibody) reduces oxygen requirements in severe cases <em class="text-slate-500 text-[12.5px]">(Nasrollahi et al., 2023)</em>.
+                  <span class="px-2.5 py-0.5 rounded-md bg-theme-alert text-white text-[11.5px] font-bold uppercase tracking-wide shrink-0 mt-0.5">Clinical Callout</span>
+                  <p class="text-[14.5px] leading-[1.42] text-slate-800">
+                    <strong>Tocilizumab</strong> (anti-IL-6 monoclonal antibody) reduces oxygen requirements in severe cases <em class="text-slate-500 text-[13.5px]">(Nasrollahi et al., 2023)</em>.
                   </p>
                 </div>
               </article>
@@ -893,22 +931,22 @@
             <article class="academic-card rounded-2xl p-4 border-t-4 border-t-[var(--accent)] flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-2.5">
-                  <h3 class="text-[16px] font-extrabold text-theme-primary">Innate Immunity</h3>
-                  <span class="px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold uppercase tracking-wider bg-theme-accent text-white">First-Line Defense</span>
+                  <h3 class="text-[18px] font-bold text-theme-primary">Innate Immunity</h3>
+                  <span class="px-3 py-0.5 rounded-full text-[11.5px] font-bold uppercase tracking-wide bg-theme-accent text-white">First-Line Defense</span>
                 </div>
-                <ul class="space-y-2 text-[13.8px] leading-[1.48] text-slate-800">
+                <ul class="space-y-2 text-[14.8px] leading-[1.44] text-slate-800">
                   <li class="flex items-start gap-2">
                     <span class="mt-2 w-1.5 h-1.5 rounded-full bg-theme-accent shrink-0"></span>
-                    <span><strong class="text-theme-primary">Key Cells:</strong> <strong>Macrophages</strong> and <strong>natural killer (NK) cells</strong> rapidly detect the virus <em class="text-slate-500 text-[12.5px]">(Nasrollahi et al., 2023)</em>.</span>
+                    <span><strong class="text-theme-primary">Key Cells:</strong> <strong>Macrophages</strong> and <strong>natural killer (NK) cells</strong> rapidly detect the virus <em class="text-slate-500 text-[13.5px]">(Nasrollahi et al., 2023)</em>.</span>
                   </li>
                   <li class="flex items-start gap-2">
                     <span class="mt-2 w-1.5 h-1.5 rounded-full bg-theme-accent shrink-0"></span>
-                    <span><strong class="text-theme-primary">Alarm Mechanism:</strong> Secretes <strong>interferons</strong> and inflammatory signals to mount an immediate defense <em class="text-slate-500 text-[12.5px]">(Nasrollahi et al., 2023)</em>.</span>
+                    <span><strong class="text-theme-primary">Alarm Mechanism:</strong> Secretes <strong>interferons</strong> and inflammatory signals to mount an immediate defense <em class="text-slate-500 text-[13.5px]">(Nasrollahi et al., 2023)</em>.</span>
                   </li>
                 </ul>
               </div>
-              <div class="mt-3 p-2.5 rounded-xl bg-theme-alert-tint border border-rose-200/80 text-[13.5px] leading-[1.45] text-slate-800">
-                <strong class="text-theme-alert">Severe COVID-19:</strong> Weak initial interferon alarm paired with elevated <strong>TNF-&alpha; and IL-6</strong> allows viral load to surge <em class="text-slate-500 text-[12.5px]">(Nasrollahi et al., 2023)</em>.
+              <div class="mt-3 p-2.5 rounded-xl bg-theme-alert-tint border border-rose-200/80 text-[14.5px] leading-[1.42] text-slate-800">
+                <strong class="text-theme-alert">Severe COVID-19:</strong> Weak initial interferon alarm paired with elevated <strong>TNF-&alpha; and IL-6</strong> allows viral load to surge <em class="text-slate-500 text-[13.5px]">(Nasrollahi et al., 2023)</em>.
               </div>
             </article>
 
@@ -916,22 +954,22 @@
             <article class="academic-card rounded-2xl p-4 border-t-4 border-t-[var(--primary)] flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-2.5">
-                  <h3 class="text-[16px] font-extrabold text-theme-primary">Adaptive Immunity</h3>
-                  <span class="px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold uppercase tracking-wider bg-theme-primary text-white">Targeted Defense</span>
+                  <h3 class="text-[18px] font-bold text-theme-primary">Adaptive Immunity</h3>
+                  <span class="px-3 py-0.5 rounded-full text-[11.5px] font-bold uppercase tracking-wide bg-theme-primary text-white">Targeted Defense</span>
                 </div>
-                <ul class="space-y-2 text-[13.8px] leading-[1.48] text-slate-800">
+                <ul class="space-y-2 text-[14.8px] leading-[1.44] text-slate-800">
                   <li class="flex items-start gap-2">
                     <span class="mt-2 w-1.5 h-1.5 rounded-full bg-theme-primary shrink-0"></span>
-                    <span><strong class="text-theme-primary">Antigen Activation:</strong> Innate immune cells present viral antigens to activate <strong>T and B cells</strong> <em class="text-slate-500 text-[12.5px]">(Hsu et al., 2022)</em>.</span>
+                    <span><strong class="text-theme-primary">Antigen Activation:</strong> Innate immune cells present viral antigens to activate <strong>T and B cells</strong> <em class="text-slate-500 text-[13.5px]">(Hsu et al., 2022)</em>.</span>
                   </li>
                   <li class="flex items-start gap-2">
                     <span class="mt-2 w-1.5 h-1.5 rounded-full bg-theme-primary shrink-0"></span>
-                    <span><strong class="text-theme-primary">Coordinated Roles:</strong> <strong>Helper T cells</strong> coordinate immunity; <strong>killer T cells</strong> eliminate infected cells; <strong>B cells</strong> produce <strong>neutralizing antibodies</strong> <em class="text-slate-500 text-[12.5px]">(Nasrollahi et al., 2023)</em>.</span>
+                    <span><strong class="text-theme-primary">Coordinated Roles:</strong> <strong>Helper T cells</strong> coordinate immunity; <strong>killer T cells</strong> eliminate infected cells; <strong>B cells</strong> produce <strong>neutralizing antibodies</strong> <em class="text-slate-500 text-[13.5px]">(Nasrollahi et al., 2023)</em>.</span>
                   </li>
                 </ul>
               </div>
-              <div class="mt-3 p-2.5 rounded-xl bg-theme-alert-tint border border-rose-200/80 text-[13.5px] leading-[1.45] text-slate-800">
-                <strong class="text-theme-alert">Severe COVID-19:</strong> Patients frequently show depleted <strong>helper and killer T-cell</strong> levels <em class="text-slate-500 text-[12.5px]">(Hasanvand, 2022)</em>.
+              <div class="mt-3 p-2.5 rounded-xl bg-theme-alert-tint border border-rose-200/80 text-[14.5px] leading-[1.42] text-slate-800">
+                <strong class="text-theme-alert">Severe COVID-19:</strong> Patients frequently show depleted <strong>helper and killer T-cell</strong> levels <em class="text-slate-500 text-[13.5px]">(Hasanvand, 2022)</em>.
               </div>
             </article>
 
@@ -940,15 +978,12 @@
 
         <!-- ===================================================================
              SECTION 05 — CLINICAL RELEVANCE, DIAGNOSTICS & CARE
-             (WORDING KEPT UNTOUCHED FOR TEAMMATES; FONT SIZES ENLARGED FOR CLARITY)
+             (WORDING KEPT UNTOUCHED FOR TEAMMATES)
              =================================================================== -->
         <section aria-label="Clinical Relevance, Diagnostics and Care">
-          <div class="flex items-center gap-2.5 mb-3.5">
-            <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-md text-[12px] font-extrabold bg-theme-primary text-white tracking-wider">05</span>
-            <h2 class="text-[15px] font-extrabold uppercase tracking-[0.10em] text-theme-primary">
-              Clinical Relevance, Diagnostics &amp; Care
-            </h2>
-            <div class="flex-1 h-px bg-slate-300/80"></div>
+          <div class="section-banner">
+            <span class="section-num">05</span>
+            <h2 class="section-title">Clinical Relevance, Diagnostics &amp; Care</h2>
           </div>
 
           <div class="split-52-48 items-stretch">
@@ -959,7 +994,7 @@
               <!-- Card A: Symptoms, High-Risk Groups & Complications -->
               <article class="academic-card rounded-2xl p-4">
                 <div class="flex items-center justify-between gap-2 mb-2.5">
-                  <h3 class="text-[16.5px] font-extrabold text-theme-primary">
+                  <h3 class="text-[18px] font-bold text-theme-primary">
                     Symptoms, High-Risk Groups &amp; Complications
                   </h3>
                   <div class="w-8 h-8 rounded-lg bg-theme-alert-tint text-theme-alert flex items-center justify-center shrink-0 border border-rose-200/70">
@@ -971,37 +1006,37 @@
 
                 <!-- Styled Symptom Pill Chips -->
                 <div class="mb-3">
-                  <div class="text-[12px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                    Common Symptoms <em class="normal-case font-normal">(WHO, 2025a)</em>
+                  <div class="text-[13.5px] font-bold text-slate-600 mb-1.5">
+                    Common Symptoms <em class="font-normal">(WHO, 2025a)</em>
                   </div>
                   <div class="flex flex-wrap gap-1.5">
-                    <span class="px-3 py-1 rounded-full text-[13px] font-bold bg-theme-soft text-theme-primary border border-theme-card">Fever</span>
-                    <span class="px-3 py-1 rounded-full text-[13px] font-bold bg-theme-soft text-theme-primary border border-theme-card">Chills</span>
-                    <span class="px-3 py-1 rounded-full text-[13px] font-bold bg-theme-soft text-theme-primary border border-theme-card">Sore Throat</span>
-                    <span class="px-3 py-1 rounded-full text-[13px] font-bold bg-theme-soft text-theme-primary border border-theme-card">Cough</span>
-                    <span class="px-3 py-1 rounded-full text-[13px] font-bold bg-theme-soft text-theme-primary border border-theme-card">Fatigue</span>
+                    <span class="px-3 py-1 rounded-full text-[14px] font-bold bg-theme-soft text-theme-primary border border-theme-card">Fever</span>
+                    <span class="px-3 py-1 rounded-full text-[14px] font-bold bg-theme-soft text-theme-primary border border-theme-card">Chills</span>
+                    <span class="px-3 py-1 rounded-full text-[14px] font-bold bg-theme-soft text-theme-primary border border-theme-card">Sore Throat</span>
+                    <span class="px-3 py-1 rounded-full text-[14px] font-bold bg-theme-soft text-theme-primary border border-theme-card">Cough</span>
+                    <span class="px-3 py-1 rounded-full text-[14px] font-bold bg-theme-soft text-theme-primary border border-theme-card">Fatigue</span>
                   </div>
                 </div>
 
                 <!-- High-Risk Populations -->
                 <div class="p-2.5 rounded-xl bg-amber-50/75 border border-amber-200/80 mb-3">
-                  <p class="text-[13.8px] leading-[1.48] text-slate-800">
-                    <strong class="text-amber-900">High-Risk Populations:</strong> <strong>Older adults</strong>, <strong>unvaccinated individuals</strong>, and patients with <strong>chronic medical conditions</strong> or <strong>compromised immune systems</strong> <em class="text-slate-500 text-[12.5px]">(WHO, 2025a)</em>.
+                  <p class="text-[14.8px] leading-[1.44] text-slate-800">
+                    <strong class="text-amber-900">High-Risk Populations:</strong> <strong>Older adults</strong>, <strong>unvaccinated individuals</strong>, and patients with <strong>chronic medical conditions</strong> or <strong>compromised immune systems</strong> <em class="text-slate-500 text-[13.5px]">(WHO, 2025a)</em>.
                   </p>
                 </div>
 
                 <!-- Two Mini Complication Highlight Boxes -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <div class="p-3 rounded-xl bg-theme-alert-tint border border-rose-200/85">
-                    <div class="text-[13.5px] font-extrabold text-theme-alert mb-0.5">ARDS</div>
-                    <p class="text-[13.2px] leading-[1.42] text-slate-800">
-                      Severe lung injury leading to critically low blood oxygen levels <em class="text-slate-500 text-[12px]">(Matthay et al., 2020)</em>.
+                    <div class="text-[15px] font-bold text-theme-alert mb-0.5">ARDS</div>
+                    <p class="text-[14.2px] leading-[1.4] text-slate-800">
+                      Severe lung injury leading to critically low blood oxygen levels <em class="text-slate-500 text-[13px]">(Matthay et al., 2020)</em>.
                     </p>
                   </div>
                   <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/90">
-                    <div class="text-[13.5px] font-extrabold text-theme-primary mb-0.5">Long COVID</div>
-                    <p class="text-[13.2px] leading-[1.42] text-slate-800">
-                      Post-COVID-19 symptoms persisting <strong>&ge;2 months</strong>, affecting ~<strong>6 in 100 patients</strong> <em class="text-slate-500 text-[12px]">(WHO, 2025b)</em>.
+                    <div class="text-[15px] font-bold text-theme-primary mb-0.5">Long COVID</div>
+                    <p class="text-[14.2px] leading-[1.4] text-slate-800">
+                      Post-COVID-19 symptoms persisting <strong>&ge;2 months</strong>, affecting ~<strong>6 in 100 patients</strong> <em class="text-slate-500 text-[13px]">(WHO, 2025b)</em>.
                     </p>
                   </div>
                 </div>
@@ -1010,23 +1045,23 @@
               <!-- Card B: Diagnosis & Clinical Treatment -->
               <article class="academic-card rounded-2xl p-4 flex-1 flex flex-col justify-between">
                 <div>
-                  <h3 class="text-[16.5px] font-extrabold text-theme-primary mb-3">
+                  <h3 class="text-[18px] font-bold text-theme-primary mb-3">
                     Diagnosis &amp; Clinical Treatment
                   </h3>
-                  <ul class="space-y-2 text-[13.8px] leading-[1.48] text-slate-800">
+                  <ul class="space-y-2 text-[14.8px] leading-[1.44] text-slate-800">
                     <li class="p-2.5 rounded-xl bg-theme-soft border border-theme-card flex items-start gap-2.5">
-                      <span class="px-2 py-0.5 rounded-md bg-theme-primary text-white text-[10.5px] font-extrabold uppercase shrink-0 mt-0.5">RT-PCR</span>
-                      <span><strong class="text-theme-primary">RT-PCR (Gold Standard):</strong> High accuracy in detecting <strong>viral RNA</strong> <em class="text-slate-500 text-[12.5px]">(Teymouri et al., 2021)</em>.</span>
+                      <span class="px-2.5 py-0.5 rounded-md bg-theme-primary text-white text-[11.5px] font-bold uppercase shrink-0 mt-0.5">RT-PCR</span>
+                      <span><strong class="text-theme-primary">RT-PCR (Gold Standard):</strong> High accuracy in detecting <strong>viral RNA</strong> <em class="text-slate-500 text-[13.5px]">(Teymouri et al., 2021)</em>.</span>
                     </li>
                     <li class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/85 flex items-start gap-2.5">
-                      <span class="px-2 py-0.5 rounded-md bg-theme-accent text-white text-[10.5px] font-extrabold uppercase shrink-0 mt-0.5">Antigen</span>
-                      <span><strong class="text-theme-primary">Rapid Antigen Test:</strong> Results in <strong>&lt;30 minutes</strong>, but with lower sensitivity <em class="text-slate-500 text-[12.5px]">(WHO, 2021)</em>.</span>
+                      <span class="px-2.5 py-0.5 rounded-md bg-theme-accent text-white text-[11.5px] font-bold uppercase shrink-0 mt-0.5">Antigen</span>
+                      <span><strong class="text-theme-primary">Rapid Antigen Test:</strong> Results in <strong>&lt;30 minutes</strong>, but with lower sensitivity <em class="text-slate-500 text-[13.5px]">(WHO, 2021)</em>.</span>
                     </li>
                     <li class="p-2.5 rounded-xl bg-emerald-50/65 border border-emerald-200/80 border-l-4 border-l-[var(--secondary)]">
-                      <strong class="text-theme-primary">Mild&ndash;Moderate (High Risk):</strong> Oral antivirals such as <strong>nirmatrelvir&ndash;ritonavir</strong> <em class="text-slate-500 text-[12.5px]">(Agarwal et al., 2020)</em>.
+                      <strong class="text-theme-primary">Mild&ndash;Moderate (High Risk):</strong> Oral antivirals such as <strong>nirmatrelvir&ndash;ritonavir</strong> <em class="text-slate-500 text-[13.5px]">(Agarwal et al., 2020)</em>.
                     </li>
                     <li class="p-2.5 rounded-xl bg-theme-alert-tint border border-rose-200/80 border-l-4 border-l-[var(--alert)]">
-                      <strong class="text-theme-alert">Severe Disease:</strong> Anti-inflammatory care with <strong>corticosteroids</strong> and <strong>IL-6 receptor blockers</strong> <em class="text-slate-500 text-[12.5px]">(WHO, 2025c)</em>.
+                      <strong class="text-theme-alert">Severe Disease:</strong> Anti-inflammatory care with <strong>corticosteroids</strong> and <strong>IL-6 receptor blockers</strong> <em class="text-slate-500 text-[13.5px]">(WHO, 2025c)</em>.
                     </li>
                   </ul>
                 </div>
@@ -1037,10 +1072,10 @@
             <!-- RIGHT COLUMN (48%): Figure 4 Card -->
             <article class="academic-card rounded-2xl p-4 flex flex-col h-full">
               <div class="flex items-center justify-between mb-2.5">
-                <span class="text-[14px] font-extrabold uppercase tracking-wider text-theme-accent">
+                <span class="text-[16px] font-bold text-theme-accent">
                   Molecular Diagnostics: TaqMan RT-PCR
                 </span>
-                <span class="text-[13.5px] font-extrabold px-3 py-1 rounded-full bg-theme-soft text-theme-primary border border-theme-card">
+                <span class="text-[15px] font-bold px-3.5 py-0.5 rounded-full bg-theme-soft text-theme-primary border border-theme-card">
                   Fig. 4
                 </span>
               </div>
@@ -1059,17 +1094,17 @@
                       <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z" />
                     </svg>
                   </div>
-                  <p class="text-sm font-bold text-slate-800 mb-0.5">Upload Fig. 4 (<span class="font-mono text-theme-accent">part4.png</span>)</p>
-                  <p class="text-[11.5px] text-slate-500">Click or drag-and-drop TaqMan RT-PCR figure here.</p>
+                  <p class="text-[15px] font-bold text-slate-800 mb-0.5">Upload Fig. 4 (<span class="text-theme-accent">part4.png</span>)</p>
+                  <p class="text-[13px] text-slate-500">Click or drag-and-drop TaqMan RT-PCR figure here.</p>
                 </div>
                 <div class="replace-overlay absolute inset-0 bg-slate-900/55 flex items-center justify-center rounded-xl">
-                  <span class="bg-white text-slate-900 text-xs font-bold px-4 py-2 rounded-full shadow-lg">Change Image</span>
+                  <span class="bg-white text-slate-900 text-[13px] font-bold px-4 py-2 rounded-full shadow-lg">Change Image</span>
                 </div>
               </div>
 
               <div class="mt-3 pt-2.5 border-t border-slate-200/80">
-                <p class="text-[15px] font-semibold text-slate-800 leading-snug">
-                  <strong class="text-theme-primary font-extrabold">Fig. 4:</strong> Principle of commercial TaqMan probe-based RT-PCR (a) and relative SARS-CoV-2 amplicon target positions (b) <em class="text-slate-600 font-normal">(Y&uuml;ce, Filiztekin and &Ouml;zkaya, 2021)</em>.
+                <p class="text-[16px] font-bold text-slate-800 leading-snug">
+                  <strong class="text-theme-primary">Fig. 4:</strong> <span class="font-normal">Principle of commercial TaqMan probe-based RT-PCR (a) and relative SARS-CoV-2 amplicon target positions (b)</span> <em class="text-slate-600 font-normal">(Y&uuml;ce, Filiztekin and &Ouml;zkaya, 2021)</em>.
                 </p>
               </div>
             </article>
@@ -1078,15 +1113,12 @@
         </section>
 
         <!-- ===================================================================
-             SECTION 06 — RECENT DISCOVERIES & MODERN APPLICATIONS (CRISP & BRIEF)
+             SECTION 06 — RECENT DISCOVERIES & MODERN APPLICATIONS
              =================================================================== -->
         <section aria-label="Recent Discoveries and Modern Applications">
-          <div class="flex items-center gap-2.5 mb-3.5">
-            <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-md text-[12px] font-extrabold bg-theme-primary text-white tracking-wider">06</span>
-            <h2 class="text-[15px] font-extrabold uppercase tracking-[0.10em] text-theme-primary">
-              Recent Discoveries &amp; Modern Applications
-            </h2>
-            <div class="flex-1 h-px bg-slate-300/80"></div>
+          <div class="section-banner">
+            <span class="section-num">06</span>
+            <h2 class="section-title">Recent Discoveries &amp; Modern Applications</h2>
           </div>
 
           <!-- Balanced 2x2 Grid -->
@@ -1097,30 +1129,30 @@
               <div class="absolute top-0 left-0 right-0 h-1 bg-theme-accent"></div>
               <div>
                 <div class="flex items-center justify-between gap-2 mb-2.5">
-                  <h3 class="text-[16.5px] font-extrabold text-theme-primary">mRNA Vaccine Mechanism</h3>
+                  <h3 class="text-[18px] font-bold text-theme-primary">mRNA Vaccine Mechanism</h3>
                   <div class="w-8 h-8 rounded-lg bg-theme-soft text-theme-accent flex items-center justify-center shrink-0 border border-theme-card">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 4.5l-15 15m0 0h6.75m-6.75 0v-6.75M14.25 4.5l5.25 5.25" />
                     </svg>
                   </div>
                 </div>
-                <ul class="space-y-2 text-[14px] leading-[1.45] text-slate-800">
+                <ul class="space-y-2 text-[15px] leading-[1.42] text-slate-800">
                   <li class="flex items-start gap-2">
                     <span class="mt-2 w-1.5 h-1.5 rounded-full bg-theme-accent shrink-0"></span>
-                    <span><strong class="text-theme-primary">LNPs:</strong> Protect &amp; deliver mRNA into cells <em class="text-slate-500 text-[12.5px]">(Edwards and Carfi, 2022; Verbeke et al., 2022)</em>.</span>
+                    <span><strong class="text-theme-primary">LNPs:</strong> Protect &amp; deliver mRNA into cells <em class="text-slate-500 text-[13.5px]">(Edwards and Carfi, 2022; Verbeke et al., 2022)</em>.</span>
                   </li>
                   <li class="flex items-start gap-2">
                     <span class="mt-2 w-1.5 h-1.5 rounded-full bg-theme-accent shrink-0"></span>
-                    <span><strong class="text-theme-primary">Translation:</strong> Host cells make <strong>spike protein</strong> <em class="text-slate-500 text-[12.5px]">(Edwards and Carfi, 2022)</em>.</span>
+                    <span><strong class="text-theme-primary">Translation:</strong> Host cells make <strong>spike protein</strong> <em class="text-slate-500 text-[13.5px]">(Edwards and Carfi, 2022)</em>.</span>
                   </li>
                   <li class="flex items-start gap-2">
                     <span class="mt-2 w-1.5 h-1.5 rounded-full bg-theme-accent shrink-0"></span>
-                    <span><strong class="text-theme-primary">Immunity:</strong> Induces <strong>antibodies</strong> &amp; <strong>T cells</strong> <em class="text-slate-500 text-[12.5px]">(Edwards and Carfi, 2022; Verbeke et al., 2022)</em>.</span>
+                    <span><strong class="text-theme-primary">Immunity:</strong> Induces <strong>antibodies</strong> &amp; <strong>T cells</strong> <em class="text-slate-500 text-[13.5px]">(Edwards and Carfi, 2022; Verbeke et al., 2022)</em>.</span>
                   </li>
                 </ul>
               </div>
-              <div class="mt-3 p-2.5 rounded-xl bg-theme-soft border border-theme-card text-[13.5px] leading-[1.42] text-slate-800">
-                <strong class="text-theme-primary">Safety:</strong> Degrades naturally; <strong>never alters human DNA</strong> <em class="text-slate-500 text-[12.5px]">(Edwards and Carfi, 2022)</em>.
+              <div class="mt-3 p-2.5 rounded-xl bg-theme-soft border border-theme-card text-[14.5px] leading-[1.4] text-slate-800">
+                <strong class="text-theme-primary">Safety:</strong> Degrades naturally; <strong>never alters human DNA</strong> <em class="text-slate-500 text-[13.5px]">(Edwards and Carfi, 2022)</em>.
               </div>
             </article>
 
@@ -1129,30 +1161,30 @@
               <div class="absolute top-0 left-0 right-0 h-1 bg-theme-primary"></div>
               <div>
                 <div class="flex items-center justify-between gap-2 mb-2.5">
-                  <h3 class="text-[16.5px] font-extrabold text-theme-primary">Targeted Antivirals</h3>
+                  <h3 class="text-[18px] font-bold text-theme-primary">Targeted Antivirals</h3>
                   <div class="w-8 h-8 rounded-lg bg-theme-soft text-theme-primary flex items-center justify-center shrink-0 border border-theme-card">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082" />
                     </svg>
                   </div>
                 </div>
-                <ul class="space-y-2 text-[14px] leading-[1.45] text-slate-800">
+                <ul class="space-y-2 text-[15px] leading-[1.42] text-slate-800">
                   <li class="flex items-start gap-2">
                     <span class="mt-2 w-1.5 h-1.5 rounded-full bg-theme-primary shrink-0"></span>
-                    <span><strong class="text-theme-primary">Action:</strong> Block key viral replication enzymes <em class="text-slate-500 text-[12.5px]">(Yan and Yan, 2023)</em>.</span>
+                    <span><strong class="text-theme-primary">Action:</strong> Block key viral replication enzymes <em class="text-slate-500 text-[13.5px]">(Yan and Yan, 2023)</em>.</span>
                   </li>
                   <li class="flex items-start gap-2">
                     <span class="mt-2 w-1.5 h-1.5 rounded-full bg-theme-primary shrink-0"></span>
-                    <span><strong class="text-theme-primary">Paxlovid:</strong> <strong>Nirmatrelvir</strong> blocks protease; <strong>ritonavir</strong> boosts levels <em class="text-slate-500 text-[12.5px]">(Yan and Yan, 2023)</em>.</span>
+                    <span><strong class="text-theme-primary">Paxlovid:</strong> <strong>Nirmatrelvir</strong> blocks protease; <strong>ritonavir</strong> boosts levels <em class="text-slate-500 text-[13.5px]">(Yan and Yan, 2023)</em>.</span>
                   </li>
                   <li class="flex items-start gap-2">
                     <span class="mt-2 w-1.5 h-1.5 rounded-full bg-theme-primary shrink-0"></span>
-                    <span><strong class="text-theme-primary">RdRp Drugs:</strong> <strong>Remdesivir</strong> halts RNA synthesis; <strong>molnupiravir</strong> causes lethal mutations <em class="text-slate-500 text-[12.5px]">(Yan and Yan, 2023)</em>.</span>
+                    <span><strong class="text-theme-primary">RdRp Drugs:</strong> <strong>Remdesivir</strong> halts RNA synthesis; <strong>molnupiravir</strong> causes lethal mutations <em class="text-slate-500 text-[13.5px]">(Yan and Yan, 2023)</em>.</span>
                   </li>
                 </ul>
               </div>
-              <div class="mt-3 p-2.5 rounded-xl bg-theme-soft border border-theme-card text-[13.5px] leading-[1.42] text-slate-800">
-                <strong class="text-theme-primary">Combination:</strong> Distinct targets offer complementary antiviral effects <em class="text-slate-500 text-[12.5px]">(Yan and Yan, 2023)</em>.
+              <div class="mt-3 p-2.5 rounded-xl bg-theme-soft border border-theme-card text-[14.5px] leading-[1.4] text-slate-800">
+                <strong class="text-theme-primary">Combination:</strong> Distinct targets offer complementary antiviral effects <em class="text-slate-500 text-[13.5px]">(Yan and Yan, 2023)</em>.
               </div>
             </article>
 
@@ -1161,26 +1193,26 @@
               <div class="absolute top-0 left-0 right-0 h-1 bg-theme-secondary"></div>
               <div>
                 <div class="flex items-center justify-between gap-2 mb-2.5">
-                  <h3 class="text-[16.5px] font-extrabold text-theme-primary">Monoclonal Antibodies (mAbs)</h3>
+                  <h3 class="text-[18px] font-bold text-theme-primary">Monoclonal Antibodies (mAbs)</h3>
                   <div class="w-8 h-8 rounded-lg bg-theme-soft text-theme-secondary flex items-center justify-center shrink-0 border border-theme-card">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M12 12.75L6.5 6.5M12 12.75l5.5-6.25" />
                     </svg>
                   </div>
                 </div>
-                <ul class="space-y-2 text-[14px] leading-[1.45] text-slate-800">
+                <ul class="space-y-2 text-[15px] leading-[1.42] text-slate-800">
                   <li class="flex items-start gap-2">
                     <span class="mt-2 w-1.5 h-1.5 rounded-full bg-theme-secondary shrink-0"></span>
-                    <span><strong class="text-theme-primary">Blockade:</strong> Lab antibodies bind <strong>spike RBD</strong> to block entry <em class="text-slate-500 text-[12.5px]">(Planas et al., 2024)</em>.</span>
+                    <span><strong class="text-theme-primary">Blockade:</strong> Lab antibodies bind <strong>spike RBD</strong> to block entry <em class="text-slate-500 text-[13.5px]">(Planas et al., 2024)</em>.</span>
                   </li>
                   <li class="flex items-start gap-2">
                     <span class="mt-2 w-1.5 h-1.5 rounded-full bg-theme-secondary shrink-0"></span>
-                    <span><strong class="text-theme-primary">Pemivibart (Mar 2024):</strong> FDA-authorized prevention for <strong>immunocompromised</strong> patients <em class="text-slate-500 text-[12.5px]">(Planas et al., 2024)</em>.</span>
+                    <span><strong class="text-theme-primary">Pemivibart (Mar 2024):</strong> FDA-authorized prevention for <strong>immunocompromised</strong> patients <em class="text-slate-500 text-[13.5px]">(Planas et al., 2024)</em>.</span>
                   </li>
                 </ul>
               </div>
-              <div class="mt-3 p-2.5 rounded-xl bg-theme-alert-tint border border-rose-200/80 text-[13.5px] leading-[1.42] text-slate-800">
-                <strong class="text-theme-alert">Escape:</strong> Earlier mAbs lost efficacy vs. <strong>Omicron</strong>; ongoing testing needed <em class="text-slate-500 text-[12.5px]">(Planas et al., 2024)</em>.
+              <div class="mt-3 p-2.5 rounded-xl bg-theme-alert-tint border border-rose-200/80 text-[14.5px] leading-[1.4] text-slate-800">
+                <strong class="text-theme-alert">Escape:</strong> Earlier mAbs lost efficacy vs. <strong>Omicron</strong>; ongoing testing needed <em class="text-slate-500 text-[13.5px]">(Planas et al., 2024)</em>.
               </div>
             </article>
 
@@ -1189,26 +1221,26 @@
               <div class="absolute top-0 left-0 right-0 h-1 bg-theme-alert"></div>
               <div>
                 <div class="flex items-center justify-between gap-2 mb-2.5">
-                  <h3 class="text-[16.5px] font-extrabold text-theme-primary">Genomic Surveillance &amp; Variants</h3>
+                  <h3 class="text-[18px] font-bold text-theme-primary">Genomic Surveillance &amp; Variants</h3>
                   <div class="w-8 h-8 rounded-lg bg-theme-soft text-theme-primary flex items-center justify-center shrink-0 border border-theme-card">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3" />
                     </svg>
                   </div>
                 </div>
-                <ul class="space-y-2 text-[14px] leading-[1.45] text-slate-800">
+                <ul class="space-y-2 text-[15px] leading-[1.42] text-slate-800">
                   <li class="flex items-start gap-2">
                     <span class="mt-2 w-1.5 h-1.5 rounded-full bg-theme-primary shrink-0"></span>
-                    <span><strong class="text-theme-primary">WHO Tracking:</strong> Sequencing classifies <strong>VOC</strong>, <strong>VOI</strong>, and <strong>VUM</strong> by risk <em class="text-slate-500 text-[12.5px]">(WHO, 2026a)</em>.</span>
+                    <span><strong class="text-theme-primary">WHO Tracking:</strong> Sequencing classifies <strong>VOC</strong>, <strong>VOI</strong>, and <strong>VUM</strong> by risk <em class="text-slate-500 text-[13.5px]">(WHO, 2026a)</em>.</span>
                   </li>
                   <li class="flex items-start gap-2">
                     <span class="mt-2 w-1.5 h-1.5 rounded-full bg-theme-primary shrink-0"></span>
-                    <span><strong class="text-theme-primary">Value:</strong> Surveillance guides future <strong>vaccine updates</strong> <em class="text-slate-500 text-[12.5px]">(WHO, 2026b)</em>.</span>
+                    <span><strong class="text-theme-primary">Value:</strong> Surveillance guides future <strong>vaccine updates</strong> <em class="text-slate-500 text-[13.5px]">(WHO, 2026b)</em>.</span>
                   </li>
                 </ul>
               </div>
-              <div class="mt-3 p-2.5 rounded-xl bg-gradient-to-r from-rose-50/90 to-amber-50/70 border border-rose-200/85 text-[13.5px] leading-[1.42] text-slate-800">
-                <strong class="text-theme-alert">PJ.2.1 (19 Nov 2026):</strong> VUM with <strong>24 spike differences</strong> vs. <strong>MC.10.1.7</strong> <em class="text-slate-500 text-[12.5px]">(WHO, 2026b)</em>.
+              <div class="mt-3 p-2.5 rounded-xl bg-gradient-to-r from-rose-50/90 to-amber-50/70 border border-rose-200/85 text-[14.5px] leading-[1.4] text-slate-800">
+                <strong class="text-theme-alert">PJ.2.1 (19 Nov 2026):</strong> VUM with <strong>24 spike differences</strong> vs. <strong>MC.10.1.7</strong> <em class="text-slate-500 text-[13.5px]">(WHO, 2026b)</em>.
               </div>
             </article>
 
@@ -1217,10 +1249,10 @@
           <!-- Optional Fig. 5 Upload Slot (Hidden) -->
           <div id="fig5-container" class="hidden mt-4 academic-card rounded-2xl p-4">
             <div class="flex items-center justify-between mb-2.5">
-              <span class="text-[14px] font-extrabold uppercase tracking-wider text-theme-accent">
+              <span class="text-[16px] font-bold text-theme-accent">
                 Optional Supplementary Visual
               </span>
-              <span class="text-[13.5px] font-extrabold px-3 py-1 rounded-full bg-theme-soft text-theme-primary border border-theme-card">
+              <span class="text-[15px] font-bold px-3.5 py-0.5 rounded-full bg-theme-soft text-theme-primary border border-theme-card">
                 Fig. 5
               </span>
             </div>
@@ -1234,41 +1266,38 @@
               <input type="file" id="input-fig5" accept="image/*" class="hidden" onchange="onFilePicked(event, 'fig5')" />
               <img id="img-fig5" alt="Fig. 5 optional supplementary figure" class="hidden w-full max-h-[420px] object-contain rounded-lg" />
               <div id="ph-fig5" class="text-center max-w-md px-4">
-                <p class="text-sm font-bold text-slate-800 mb-0.5">Upload Fig. 5 (<span class="font-mono text-theme-accent">part5.png</span>)</p>
-                <p class="text-[11.5px] text-slate-500">Click or drag-and-drop optional visual here.</p>
+                <p class="text-[15px] font-bold text-slate-800 mb-0.5">Upload Fig. 5 (<span class="text-theme-accent">part5.png</span>)</p>
+                <p class="text-[13px] text-slate-500">Click or drag-and-drop optional visual here.</p>
               </div>
               <div class="replace-overlay absolute inset-0 bg-slate-900/55 flex items-center justify-center rounded-xl">
-                <span class="bg-white text-slate-900 text-xs font-bold px-4 py-2 rounded-full shadow-lg">Change Image</span>
+                <span class="bg-white text-slate-900 text-[13px] font-bold px-4 py-2 rounded-full shadow-lg">Change Image</span>
               </div>
             </div>
 
             <div class="mt-3 pt-2.5 border-t border-slate-200/80">
               <p id="edit-fig5-caption"
-                 class="editable-light text-[15px] font-semibold text-slate-800 px-1.5 py-0.5"
+                 class="editable-light text-[16px] text-slate-800 px-1.5 py-0.5"
                  contenteditable="true"
                  data-edit-key="fig5_caption"
                  title="Click to edit Fig. 5 caption">
-                <strong class="text-theme-primary font-extrabold">Fig. 5:</strong> Click to add caption and Harvard citation for optional figure.
+                <strong class="text-theme-primary">Fig. 5:</strong> Click to add caption and Harvard citation for optional figure.
               </p>
             </div>
           </div>
         </section>
 
         <!-- ===================================================================
-             SECTION 07 — TEST YOUR KNOWLEDGE (BIGGER, CLEARER QUIZ + MEDICAL SCENARIOS QR)
+             SECTION 07 — TEST YOUR KNOWLEDGE + MEDICAL SCENARIOS QR
              =================================================================== -->
         <section aria-label="Test Your Knowledge Interactive Quiz">
-          <div class="flex items-center gap-2.5 mb-3.5">
-            <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-md text-[12px] font-extrabold bg-theme-accent text-white tracking-wider">07</span>
-            <h2 class="text-[15px] font-extrabold uppercase tracking-[0.10em] text-theme-primary">
-              Test Your Knowledge &bull; Quick Self-Check
-            </h2>
-            <div class="flex-1 h-px bg-slate-300/80"></div>
+          <div class="section-banner accent-banner">
+            <span class="section-num">07</span>
+            <h2 class="section-title">Test Your Knowledge &bull; Quick Self-Check</h2>
           </div>
 
           <div class="split-67-33 items-stretch">
 
-            <!-- LEFT COLUMN (~67%): 5 Larger, Clearer Quiz Rows with Visual Hint SVGs -->
+            <!-- LEFT COLUMN (~67%): 5 Large, Clear Quiz Rows with Visual Hint SVGs -->
             <div class="space-y-3 flex flex-col justify-between">
 
               <!-- Q1 (Updated grammar: "to allow it to enter the cell") -->
@@ -1297,10 +1326,10 @@
                   </svg>
                 </div>
                 <div class="flex-1 min-w-0">
-                  <p class="text-[14px] font-bold text-slate-900 leading-snug mb-1.5">
+                  <p class="text-[15.5px] font-bold text-slate-900 leading-snug mb-1.5">
                     1. Which structural protein on SARS-CoV-2 binds cell receptors to allow it to enter the cell?
                   </p>
-                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-x-2 gap-y-1 text-[13px] text-slate-700 font-medium">
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-x-2 gap-y-1 text-[14.5px] text-slate-700">
                     <span><strong class="text-theme-primary">A)</strong> Membrane</span>
                     <span><strong class="text-theme-primary">B)</strong> Envelope</span>
                     <span><strong class="text-theme-primary">C)</strong> Spike</span>
@@ -1324,10 +1353,10 @@
                   </svg>
                 </div>
                 <div class="flex-1 min-w-0">
-                  <p class="text-[14px] font-bold text-slate-900 leading-snug mb-1.5">
+                  <p class="text-[15.5px] font-bold text-slate-900 leading-snug mb-1.5">
                     2. True or False: SARS-CoV-2 has a double-stranded DNA genome.
                   </p>
-                  <div class="flex items-center gap-6 text-[13px] text-slate-700 font-semibold">
+                  <div class="flex items-center gap-6 text-[14.5px] text-slate-700 font-bold">
                     <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-full border-2 border-theme-primary inline-block"></span> True</span>
                     <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-full border-2 border-theme-primary inline-block"></span> False</span>
                   </div>
@@ -1358,10 +1387,10 @@
                   </svg>
                 </div>
                 <div class="flex-1 min-w-0">
-                  <p class="text-[14px] font-bold text-slate-900 leading-snug mb-1.5">
+                  <p class="text-[15.5px] font-bold text-slate-900 leading-snug mb-1.5">
                     3. Which host surface protein is the main receptor for the Spike RBD?
                   </p>
-                  <div class="grid grid-cols-4 gap-2 text-[13px] text-slate-700 font-medium">
+                  <div class="grid grid-cols-4 gap-2 text-[14.5px] text-slate-700">
                     <span><strong class="text-theme-primary">A)</strong> TMPRSS2</span>
                     <span><strong class="text-theme-primary">B)</strong> ACE2</span>
                     <span><strong class="text-theme-primary">C)</strong> RdRp</span>
@@ -1385,10 +1414,10 @@
                   </svg>
                 </div>
                 <div class="flex-1 min-w-0">
-                  <p class="text-[14px] font-bold text-slate-900 leading-snug mb-1.5">
+                  <p class="text-[15.5px] font-bold text-slate-900 leading-snug mb-1.5">
                     4. True or False: If TMPRSS2 is low or absent, SARS-CoV-2 can enter via endocytosis.
                   </p>
-                  <div class="flex items-center gap-6 text-[13px] text-slate-700 font-semibold">
+                  <div class="flex items-center gap-6 text-[14.5px] text-slate-700 font-bold">
                     <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-full border-2 border-theme-primary inline-block"></span> True</span>
                     <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-full border-2 border-theme-primary inline-block"></span> False</span>
                   </div>
@@ -1411,10 +1440,10 @@
                   </svg>
                 </div>
                 <div class="flex-1 min-w-0">
-                  <p class="text-[14px] font-bold text-slate-900 leading-snug mb-1.5">
+                  <p class="text-[15.5px] font-bold text-slate-900 leading-snug mb-1.5">
                     5. What is the main role of RNA-dependent RNA polymerase (RdRp)?
                   </p>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-1 text-[13px] text-slate-700 font-medium">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-1 text-[14.5px] text-slate-700">
                     <span><strong class="text-theme-primary">A)</strong> Cleaving Spike at S2&prime;</span>
                     <span><strong class="text-theme-primary">B)</strong> Packaging for endocytosis</span>
                     <span><strong class="text-theme-primary">C)</strong> Making copies of viral RNA</span>
@@ -1428,14 +1457,14 @@
             <!-- RIGHT COLUMN (~33%): Medical Scenarios QR / Barcode Card -->
             <aside class="academic-card rounded-2xl p-5 bg-gradient-to-b from-white via-[var(--soft-surface)] to-white border-2 border-theme-accent/35 flex flex-col items-center justify-between text-center">
               <div>
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-theme-primary text-white text-[10.5px] font-extrabold uppercase tracking-[0.12em] shadow-sm mb-2.5">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-theme-primary text-white text-[12px] font-bold uppercase tracking-wider shadow-sm mb-2.5">
                   <span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
-                  INTERACTIVE ACTIVITY
+                  Interactive Activity
                 </span>
-                <h3 class="text-[21px] font-extrabold text-theme-primary leading-tight">
+                <h3 class="text-[24px] font-bold text-theme-primary leading-tight">
                   Medical Scenarios
                 </h3>
-                <p class="mt-1.5 text-[13px] leading-[1.45] text-slate-600 max-w-[255px] mx-auto">
+                <p class="mt-1.5 text-[14.5px] leading-[1.42] text-slate-600 max-w-[260px] mx-auto">
                   Scan the QR code to explore interactive COVID-19 medical scenarios &amp; explanations.
                 </p>
               </div>
@@ -1460,18 +1489,18 @@
                       <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5z" />
                       <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 6.75h.75v.75h-.75v-.75zM6.75 16.5h.75v.75h-.75v-.75zM16.5 6.75h.75v.75h-.75v-.75zM13.5 13.5h.75v.75h-.75v-.75zM13.5 19.5h.75v.75h-.75v-.75zM19.5 13.5h.75v.75h-.75v-.75zM19.5 19.5h.75v.75h-.75v-.75zM16.5 16.5h.75v.75h-.75v-.75z" />
                     </svg>
-                    <p class="text-xs font-extrabold text-slate-800">Medical Scenarios QR</p>
-                    <p class="text-[10.5px] font-mono text-theme-accent mt-0.5">qr.png</p>
+                    <p class="text-[14px] font-bold text-slate-800">Medical Scenarios QR</p>
+                    <p class="text-[12px] text-theme-accent mt-0.5">qr.png</p>
                   </div>
                   <div class="replace-overlay absolute inset-0 bg-slate-900/60 flex items-center justify-center rounded-xl">
-                    <span class="bg-white text-slate-900 text-[11px] font-bold px-3 py-1.5 rounded-full shadow">Change Image</span>
+                    <span class="bg-white text-slate-900 text-[12px] font-bold px-3 py-1.5 rounded-full shadow">Change Image</span>
                   </div>
                 </div>
               </div>
 
               <!-- Editable Barcode Label Pill -->
               <div id="edit-qr-label"
-                   class="editable-light w-full px-3 py-1.5 rounded-full bg-white border border-theme-card text-[13px] font-extrabold text-theme-primary shadow-sm"
+                   class="editable-light w-full px-3 py-1.5 rounded-full bg-white border border-theme-card text-[15px] font-bold text-theme-primary shadow-sm"
                    contenteditable="true"
                    data-edit-key="qr_label"
                    title="Click to edit label or URL">
@@ -1487,53 +1516,51 @@
              Consistent "et al." (4+ authors), DOIs everywhere available,
              and (Accessed: date) on all website/WHO sources
              =================================================================== -->
-        <section aria-label="References" class="academic-card rounded-2xl p-5">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5 pb-2 border-b border-slate-200/90">
-            <div class="flex items-center gap-2.5">
-              <span class="inline-flex items-center justify-center px-2 py-0.5 rounded-md text-[11.5px] font-extrabold bg-theme-primary text-white tracking-wider">08</span>
-              <h2 class="text-[14.5px] font-extrabold uppercase tracking-[0.10em] text-theme-primary">
-                References (Harvard Referencing Style)
-              </h2>
-            </div>
-            <span class="text-[11px] font-semibold text-slate-500">
+        <section aria-label="References">
+          <div class="section-banner">
+            <span class="section-num">08</span>
+            <h2 class="section-title">References (Harvard Referencing Style)</h2>
+            <span class="ml-auto text-[13px] font-bold text-slate-600 hidden sm:inline">
               27 Peer-Reviewed &amp; WHO Sources &bull; Alphabetical Order
             </span>
           </div>
 
-          <div class="print-two-col grid grid-cols-1 md:grid-cols-2 gap-x-7 gap-y-1 text-[10.3px] leading-[1.45] text-slate-700">
-            <!-- Left Column: 1–14 -->
-            <div class="space-y-1">
-              <p class="ref-item">1. Agarwal, A. et al. (2020) &lsquo;A living WHO guideline on drugs for covid-19&rsquo;, <em>BMJ</em>, 370, p. m3379. Available at: https://doi.org/10.1136/bmj.m3379</p>
-              <p class="ref-item">2. Batah, S.S. and Fabro, A.T. (2021) &lsquo;Pulmonary pathology of ARDS in COVID-19: a pathological review for clinicians&rsquo;, <em>Respiratory Medicine</em>, 176, p. 106239. Available at: https://doi.org/10.1016/j.rmed.2020.106239</p>
-              <p class="ref-item">3. Borczuk, A.C. and Yantiss, R.K. (2022) &lsquo;The pathogenesis of coronavirus-19 disease&rsquo;, <em>Journal of Biomedical Science</em>, 29(1), p. 87. Available at: https://doi.org/10.1186/s12929-022-00872-5</p>
-              <p class="ref-item">4. Coperchini, F., Chiovato, L. and Rotondi, M. (2021) &lsquo;Interleukin-6, CXCL10 and infiltrating macrophages in COVID-19-related cytokine storm: not one for all but all for one!&rsquo;, <em>Frontiers in Immunology</em>, 12, p. 668507. Available at: https://doi.org/10.3389/fimmu.2021.668507</p>
-              <p class="ref-item">5. Edwards, D.K. and Carfi, A. (2022) &lsquo;Messenger ribonucleic acid vaccines against infectious diseases: current concepts and future prospects&rsquo;, <em>Current Opinion in Immunology</em>, 77, p. 102214. Available at: https://doi.org/10.1016/j.coi.2022.102214</p>
-              <p class="ref-item">6. Hasanvand, A. (2022) &lsquo;COVID-19 and the role of cytokines in this disease&rsquo;, <em>Inflammopharmacology</em>, 30(3), pp. 789&ndash;798. Available at: https://doi.org/10.1007/s10787-022-00992-2</p>
-              <p class="ref-item">7. Hsu, R.-J. et al. (2022) &lsquo;The role of cytokines and chemokines in severe acute respiratory syndrome coronavirus 2 infections&rsquo;, <em>Frontiers in Immunology</em>, 13, p. 832394. Available at: https://doi.org/10.3389/fimmu.2022.832394</p>
-              <p class="ref-item">8. Jackson, C.B. et al. (2022) &lsquo;Mechanisms of SARS-CoV-2 entry into cells&rsquo;, <em>Nature Reviews Molecular Cell Biology</em>, 23(1), pp. 3&ndash;20. Available at: https://doi.org/10.1038/s41580-021-00418-x</p>
-              <p class="ref-item">9. Mason, R.J. (2020) &lsquo;Thoughts on the alveolar phase of COVID-19&rsquo;, <em>American Journal of Physiology-Lung Cellular and Molecular Physiology</em>, 319(1), pp. L115&ndash;L120. Available at: https://doi.org/10.1152/ajplung.00126.2020</p>
-              <p class="ref-item">10. Matthay, M.A. et al. (2020) &lsquo;Phenotypes and personalized medicine in the acute respiratory distress syndrome&rsquo;, <em>Intensive Care Medicine</em>, 46(12), pp. 2136&ndash;2152. Available at: https://doi.org/10.1007/s00134-020-06296-9</p>
-              <p class="ref-item">11. Nasrollahi, H. et al. (2023) &lsquo;Immune responses in mildly versus critically ill COVID-19 patients&rsquo;, <em>Frontiers in Immunology</em>, 14, p. 1077236. Available at: https://doi.org/10.3389/fimmu.2023.1077236</p>
-              <p class="ref-item">12. Planas, D. et al. (2024) &lsquo;Escape of SARS-CoV-2 variants KP.1.1, LB.1, and KP.3.3 from approved monoclonal antibodies&rsquo;, <em>Pathogens and Immunity</em>, 10(1), pp. 1&ndash;11. Available at: https://doi.org/10.20411/pai.v10i1.752</p>
-              <p class="ref-item">13. Teymouri, M. et al. (2021) &lsquo;Recent advances and challenges of RT-PCR tests for the diagnosis of COVID-19&rsquo;, <em>Pathology &ndash; Research and Practice</em>, 221, p. 153443. Available at: https://doi.org/10.1016/j.prp.2021.153443</p>
-              <p class="ref-item">14. van Doorn, H.R. (2021) &lsquo;The epidemiology of emerging infectious diseases and pandemics&rsquo;, <em>Medicine</em>, 49(10), pp. 659&ndash;662. Available at: https://doi.org/10.1016/j.mpmed.2021.07.011</p>
-            </div>
+          <div class="academic-card rounded-2xl p-5">
+            <div class="print-two-col grid grid-cols-1 md:grid-cols-2 gap-x-7 gap-y-1 text-[11px] leading-[1.42] text-slate-700">
+              <!-- Left Column: 1–14 -->
+              <div class="space-y-1">
+                <p class="ref-item">1. Agarwal, A. et al. (2020) &lsquo;A living WHO guideline on drugs for covid-19&rsquo;, <em>BMJ</em>, 370, p. m3379. Available at: https://doi.org/10.1136/bmj.m3379</p>
+                <p class="ref-item">2. Batah, S.S. and Fabro, A.T. (2021) &lsquo;Pulmonary pathology of ARDS in COVID-19: a pathological review for clinicians&rsquo;, <em>Respiratory Medicine</em>, 176, p. 106239. Available at: https://doi.org/10.1016/j.rmed.2020.106239</p>
+                <p class="ref-item">3. Borczuk, A.C. and Yantiss, R.K. (2022) &lsquo;The pathogenesis of coronavirus-19 disease&rsquo;, <em>Journal of Biomedical Science</em>, 29(1), p. 87. Available at: https://doi.org/10.1186/s12929-022-00872-5</p>
+                <p class="ref-item">4. Coperchini, F., Chiovato, L. and Rotondi, M. (2021) &lsquo;Interleukin-6, CXCL10 and infiltrating macrophages in COVID-19-related cytokine storm: not one for all but all for one!&rsquo;, <em>Frontiers in Immunology</em>, 12, p. 668507. Available at: https://doi.org/10.3389/fimmu.2021.668507</p>
+                <p class="ref-item">5. Edwards, D.K. and Carfi, A. (2022) &lsquo;Messenger ribonucleic acid vaccines against infectious diseases: current concepts and future prospects&rsquo;, <em>Current Opinion in Immunology</em>, 77, p. 102214. Available at: https://doi.org/10.1016/j.coi.2022.102214</p>
+                <p class="ref-item">6. Hasanvand, A. (2022) &lsquo;COVID-19 and the role of cytokines in this disease&rsquo;, <em>Inflammopharmacology</em>, 30(3), pp. 789&ndash;798. Available at: https://doi.org/10.1007/s10787-022-00992-2</p>
+                <p class="ref-item">7. Hsu, R.-J. et al. (2022) &lsquo;The role of cytokines and chemokines in severe acute respiratory syndrome coronavirus 2 infections&rsquo;, <em>Frontiers in Immunology</em>, 13, p. 832394. Available at: https://doi.org/10.3389/fimmu.2022.832394</p>
+                <p class="ref-item">8. Jackson, C.B. et al. (2022) &lsquo;Mechanisms of SARS-CoV-2 entry into cells&rsquo;, <em>Nature Reviews Molecular Cell Biology</em>, 23(1), pp. 3&ndash;20. Available at: https://doi.org/10.1038/s41580-021-00418-x</p>
+                <p class="ref-item">9. Mason, R.J. (2020) &lsquo;Thoughts on the alveolar phase of COVID-19&rsquo;, <em>American Journal of Physiology-Lung Cellular and Molecular Physiology</em>, 319(1), pp. L115&ndash;L120. Available at: https://doi.org/10.1152/ajplung.00126.2020</p>
+                <p class="ref-item">10. Matthay, M.A. et al. (2020) &lsquo;Phenotypes and personalized medicine in the acute respiratory distress syndrome&rsquo;, <em>Intensive Care Medicine</em>, 46(12), pp. 2136&ndash;2152. Available at: https://doi.org/10.1007/s00134-020-06296-9</p>
+                <p class="ref-item">11. Nasrollahi, H. et al. (2023) &lsquo;Immune responses in mildly versus critically ill COVID-19 patients&rsquo;, <em>Frontiers in Immunology</em>, 14, p. 1077236. Available at: https://doi.org/10.3389/fimmu.2023.1077236</p>
+                <p class="ref-item">12. Planas, D. et al. (2024) &lsquo;Escape of SARS-CoV-2 variants KP.1.1, LB.1, and KP.3.3 from approved monoclonal antibodies&rsquo;, <em>Pathogens and Immunity</em>, 10(1), pp. 1&ndash;11. Available at: https://doi.org/10.20411/pai.v10i1.752</p>
+                <p class="ref-item">13. Teymouri, M. et al. (2021) &lsquo;Recent advances and challenges of RT-PCR tests for the diagnosis of COVID-19&rsquo;, <em>Pathology &ndash; Research and Practice</em>, 221, p. 153443. Available at: https://doi.org/10.1016/j.prp.2021.153443</p>
+                <p class="ref-item">14. van Doorn, H.R. (2021) &lsquo;The epidemiology of emerging infectious diseases and pandemics&rsquo;, <em>Medicine</em>, 49(10), pp. 659&ndash;662. Available at: https://doi.org/10.1016/j.mpmed.2021.07.011</p>
+              </div>
 
-            <!-- Right Column: 15–27 -->
-            <div class="space-y-1">
-              <p class="ref-item">15. Verbeke, R. et al. (2022) &lsquo;Innate immune mechanisms of mRNA vaccines&rsquo;, <em>Immunity</em>, 55(11), pp. 1993&ndash;2005. Available at: https://doi.org/10.1016/j.immuni.2022.10.014</p>
-              <p class="ref-item">16. V'kovski, P. et al. (2021) &lsquo;Coronavirus biology and replication: implications for SARS-CoV-2&rsquo;, <em>Nature Reviews Microbiology</em>, 19(3), pp. 155&ndash;170. Available at: https://doi.org/10.1038/s41579-020-00468-6</p>
-              <p class="ref-item">17. World Health Organization (WHO) (2020) <em>Transmission of SARS-CoV-2: implications for infection prevention precautions</em>. Geneva: World Health Organization. Available at: https://www.who.int/news-room/commentaries/detail/transmission-of-sars-cov-2-implications-for-infection-prevention-precautions (Accessed: 6 December 2026).</p>
-              <p class="ref-item">18. World Health Organization (WHO) (2021) <em>Antigen-detection in the diagnosis of SARS-CoV-2 infection: interim guidance</em>. Geneva: World Health Organization. Available at: https://www.who.int/publications/i/item/antigen-detection-in-the-diagnosis-of-sars-cov-2infection-using-rapid-immunoassays (Accessed: 6 December 2026).</p>
-              <p class="ref-item">19. World Health Organization (WHO) (2025a) <em>Coronavirus disease (COVID-19)</em>. Geneva: World Health Organization. Available at: https://www.who.int/news-room/fact-sheets/detail/coronavirus-disease-(covid-19) (Accessed: 6 December 2026).</p>
-              <p class="ref-item">20. World Health Organization (WHO) (2025b) <em>Post COVID-19 condition (long COVID)</em>. Geneva: World Health Organization. Available at: https://www.who.int/news-room/fact-sheets/detail/post-covid-19-condition-(long-covid) (Accessed: 6 December 2026).</p>
-              <p class="ref-item">21. World Health Organization (WHO) (2025c) <em>Therapeutics and COVID-19: living guideline</em>. Geneva: World Health Organization. Available at: https://www.who.int/publications/i/item/b09540 (Accessed: 6 December 2026).</p>
-              <p class="ref-item">22. World Health Organization (WHO) (2025d) <em>Independent assessment of the origins of SARS-CoV-2</em>. Geneva: World Health Organization. Available at: https://www.who.int/publications/m/item/independent-assessment-of-the-origins-of-sars-cov-2-from-the-scientific-advisory-group-for-the-origins-of-novel-pathogens (Accessed: 6 December 2026).</p>
-              <p class="ref-item">23. World Health Organization (WHO) (2026a) <em>Tracking SARS-CoV-2 variants</em>. Geneva: World Health Organization. Available at: https://www.who.int/en/activities/tracking-SARS-CoV-2-variants/ (Accessed: 6 December 2026).</p>
-              <p class="ref-item">24. World Health Organization (WHO) (2026b) <em>WHO TAG-VE risk evaluation for SARS-CoV-2 variant under monitoring: PJ.2.1, 19 November</em>. Geneva: World Health Organization. Available at: https://cdn.who.int/media/docs/default-source/documents/epp/tracking-sars-cov-2/19112026_pj.2.1_initial_risk_evaluation.pdf (Accessed: 6 December 2026).</p>
-              <p class="ref-item">25. Yan, D. and Yan, B. (2023) &lsquo;Viral target and metabolism-based rationale for combined use of recently authorized small molecule COVID-19 medicines: molnupiravir, nirmatrelvir, and remdesivir&rsquo;, <em>Fundamental &amp; Clinical Pharmacology</em>, 37(4), pp. 726&ndash;738. Available at: https://doi.org/10.1111/fcp.12889</p>
-              <p class="ref-item">26. Yang, H. and Rao, Z. (2021) &lsquo;Structural biology of SARS-CoV-2 and implications for therapeutic development&rsquo;, <em>Nature Reviews Microbiology</em>, 19(11), pp. 685&ndash;700. Available at: https://doi.org/10.1038/s41579-021-00630-8</p>
-              <p class="ref-item">27. Y&uuml;ce, M., Filiztekin, E. and &Ouml;zkaya, K.G. (2021) &lsquo;COVID-19 diagnosis &mdash; a review of current methods&rsquo;, <em>Biosensors and Bioelectronics</em>, 172, p. 112752. Available at: https://doi.org/10.1016/j.bios.2020.112752</p>
+              <!-- Right Column: 15–27 -->
+              <div class="space-y-1">
+                <p class="ref-item">15. Verbeke, R. et al. (2022) &lsquo;Innate immune mechanisms of mRNA vaccines&rsquo;, <em>Immunity</em>, 55(11), pp. 1993&ndash;2005. Available at: https://doi.org/10.1016/j.immuni.2022.10.014</p>
+                <p class="ref-item">16. V'kovski, P. et al. (2021) &lsquo;Coronavirus biology and replication: implications for SARS-CoV-2&rsquo;, <em>Nature Reviews Microbiology</em>, 19(3), pp. 155&ndash;170. Available at: https://doi.org/10.1038/s41579-020-00468-6</p>
+                <p class="ref-item">17. World Health Organization (WHO) (2020) <em>Transmission of SARS-CoV-2: implications for infection prevention precautions</em>. Geneva: World Health Organization. Available at: https://www.who.int/news-room/commentaries/detail/transmission-of-sars-cov-2-implications-for-infection-prevention-precautions (Accessed: 6 December 2026).</p>
+                <p class="ref-item">18. World Health Organization (WHO) (2021) <em>Antigen-detection in the diagnosis of SARS-CoV-2 infection: interim guidance</em>. Geneva: World Health Organization. Available at: https://www.who.int/publications/i/item/antigen-detection-in-the-diagnosis-of-sars-cov-2infection-using-rapid-immunoassays (Accessed: 6 December 2026).</p>
+                <p class="ref-item">19. World Health Organization (WHO) (2025a) <em>Coronavirus disease (COVID-19)</em>. Geneva: World Health Organization. Available at: https://www.who.int/news-room/fact-sheets/detail/coronavirus-disease-(covid-19) (Accessed: 6 December 2026).</p>
+                <p class="ref-item">20. World Health Organization (WHO) (2025b) <em>Post COVID-19 condition (long COVID)</em>. Geneva: World Health Organization. Available at: https://www.who.int/news-room/fact-sheets/detail/post-covid-19-condition-(long-covid) (Accessed: 6 December 2026).</p>
+                <p class="ref-item">21. World Health Organization (WHO) (2025c) <em>Therapeutics and COVID-19: living guideline</em>. Geneva: World Health Organization. Available at: https://www.who.int/publications/i/item/b09540 (Accessed: 6 December 2026).</p>
+                <p class="ref-item">22. World Health Organization (WHO) (2025d) <em>Independent assessment of the origins of SARS-CoV-2</em>. Geneva: World Health Organization. Available at: https://www.who.int/publications/m/item/independent-assessment-of-the-origins-of-sars-cov-2-from-the-scientific-advisory-group-for-the-origins-of-novel-pathogens (Accessed: 6 December 2026).</p>
+                <p class="ref-item">23. World Health Organization (WHO) (2026a) <em>Tracking SARS-CoV-2 variants</em>. Geneva: World Health Organization. Available at: https://www.who.int/en/activities/tracking-SARS-CoV-2-variants/ (Accessed: 6 December 2026).</p>
+                <p class="ref-item">24. World Health Organization (WHO) (2026b) <em>WHO TAG-VE risk evaluation for SARS-CoV-2 variant under monitoring: PJ.2.1, 19 November</em>. Geneva: World Health Organization. Available at: https://cdn.who.int/media/docs/default-source/documents/epp/tracking-sars-cov-2/19112026_pj.2.1_initial_risk_evaluation.pdf (Accessed: 6 December 2026).</p>
+                <p class="ref-item">25. Yan, D. and Yan, B. (2023) &lsquo;Viral target and metabolism-based rationale for combined use of recently authorized small molecule COVID-19 medicines: molnupiravir, nirmatrelvir, and remdesivir&rsquo;, <em>Fundamental &amp; Clinical Pharmacology</em>, 37(4), pp. 726&ndash;738. Available at: https://doi.org/10.1111/fcp.12889</p>
+                <p class="ref-item">26. Yang, H. and Rao, Z. (2021) &lsquo;Structural biology of SARS-CoV-2 and implications for therapeutic development&rsquo;, <em>Nature Reviews Microbiology</em>, 19(11), pp. 685&ndash;700. Available at: https://doi.org/10.1038/s41579-021-00630-8</p>
+                <p class="ref-item">27. Y&uuml;ce, M., Filiztekin, E. and &Ouml;zkaya, K.G. (2021) &lsquo;COVID-19 diagnosis &mdash; a review of current methods&rsquo;, <em>Biosensors and Bioelectronics</em>, 172, p. 112752. Available at: https://doi.org/10.1016/j.bios.2020.112752</p>
+              </div>
             </div>
           </div>
         </section>
@@ -1543,7 +1570,7 @@
       <!-- =====================================================================
            TEAM FOOTER ATTRIBUTION STRIP
            ===================================================================== -->
-      <footer class="bg-theme-primary text-white/95 px-7 py-3.5 border-t-2 border-theme-accent flex flex-col sm:flex-row items-center justify-between gap-2 text-[12px] font-medium tracking-wide">
+      <footer class="bg-theme-primary text-white/95 px-7 py-3.5 border-t-2 border-theme-accent flex flex-col sm:flex-row items-center justify-between gap-2 text-[13.5px] tracking-wide">
         <div id="edit-footer-team"
              class="px-2 py-0.5 leading-relaxed"
              contenteditable="true"
@@ -1551,7 +1578,7 @@
              title="Click to edit or add remaining team member names">
           <strong>Prepared by:</strong> Lama Sami Albushra &bull; Shahed Mohammed Fattal Yabrody &bull; Nahed Katouah &bull; Hanin Abdullah Alharbi &bull; Retal Qutub &bull; Myesha K. Mahmud &bull; Mariya Ghabashi &bull; Bayan Alawdh &bull; Layan Alamri &bull; Laynada Al qahtani
         </div>
-        <div class="text-white/85 font-semibold shrink-0">
+        <div class="text-white/90 font-bold shrink-0">
           PHY101 Medical Biology &bull; KAU
         </div>
       </footer>
@@ -1573,7 +1600,7 @@
        ========================================================================= -->
   <script>
     const IMG_STORAGE_PREFIX = 'kau_phy101_covid_poster_v5_';
-    const TEXT_STORAGE_PREFIX = 'kau_phy101_covid_poster_v7_';
+    const TEXT_STORAGE_PREFIX = 'kau_phy101_covid_poster_v8_';
 
     // Smart Image Upload Slots with Ordered Local & images/ Folder Fallbacks
     const IMAGE_SLOTS = {
